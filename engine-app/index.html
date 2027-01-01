@@ -4,76 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unsettled: why shared expenses stay open</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--teal:#0f766e;--teal-l:#e6f4f2;--orange:#c2410c;--orange-l:#fdeee6;--ink:#1f2933;--mute:#5b6773;--line:#dfe5e9;--bg:#f7f9fa}
+:root{--ink:#0d1321;--mute:#626b7f;--line:#e3e6ee;--tile:#f3f5fa;--blue:#3340e0;--blue-l:#e9ecff;--bar:#2f3fc9;--org:#b45309;--org-l:#fff1e0}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-.wrap{max-width:900px;margin:0 auto;padding:16px}
-h1{font-size:1.5rem;margin:8px 0}
-h2{font-size:1.15rem;margin:0 0 4px}
-.sub{color:var(--mute);margin:0 0 12px}
-section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
-.banner{background:var(--orange-l);border:1px solid var(--orange);color:var(--orange);border-radius:10px;padding:10px 12px;font-weight:600}
-.big{font-size:1.15rem}
-textarea{width:100%;min-height:96px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px}
-button{font:inherit;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
-button.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+body{margin:0;font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:"Space Grotesk","IBM Plex Sans",system-ui,sans-serif;letter-spacing:-.01em}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 48px}
+.kick{color:var(--blue);font-size:.8rem;font-weight:500}
+h1{font-size:2.5rem;line-height:1.08;margin:8px 0 12px;font-weight:700;max-width:640px}
+h2{font-size:1.15rem;margin:0 0 6px;font-weight:500;color:var(--ink)}
+.lede{color:var(--mute);margin:0 0 18px;max-width:640px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+.sub{color:var(--mute);font-size:.85rem;margin:0 0 12px}
+.small{font-size:.85rem;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.tile{background:var(--tile);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font-family:"Space Grotesk",sans-serif;font-size:1.5rem;line-height:1.2}
+.tile span{font-size:.8rem;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:10px 0}
+.step{background:var(--tile);border-radius:12px;padding:10px;font-size:.8rem;position:relative}
+.step.ai{background:var(--blue-l)}
+.step b{display:block;font-size:.85rem;margin-bottom:4px}
+.step i{position:absolute;right:8px;top:6px;font-style:normal;color:#b6bccd;font-size:.8rem}
+textarea{width:100%;min-height:70px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--tile);color:var(--ink)}
+button,.pill{font:inherit}
+button.main{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer}
 button:disabled{opacity:.5}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.chip{background:var(--teal-l);color:var(--teal);border-radius:20px;padding:2px 10px;font-size:.9rem}
-.chip.o{background:var(--orange-l);color:var(--orange)}
-.bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.95rem}
-.bar .name{flex:0 0 190px}
-.bar .track{flex:1;background:#eef2f4;border-radius:6px;height:16px;position:relative}
-.bar .fill{background:var(--teal);height:100%;border-radius:6px}
-.bar .fill.o{background:var(--orange)}
-.bar .val{flex:0 0 60px;text-align:right;color:var(--mute)}
-table{width:100%;border-collapse:collapse;font-size:.95rem}
-th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-.small{font-size:.9rem;color:var(--mute)}
-.q{border-left:3px solid var(--teal);padding-left:10px;margin:6px 0;color:var(--ink)}
-input.inf{width:56px;font:inherit;padding:4px}
-input.why{width:100%;font:inherit;padding:4px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;cursor:pointer;color:var(--ink)}
+.tag{display:inline-block;background:var(--tile);color:var(--mute);border-radius:999px;padding:1px 10px;font-size:.75rem;margin:2px 4px 2px 0}
+.tag.b{background:var(--blue-l);color:var(--blue)}
+.tag.o{background:var(--org-l);color:var(--org)}
+.banner{background:var(--org-l);border:1px solid var(--org);color:var(--org);border-radius:12px;padding:10px 12px;font-weight:600;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap}
+.track{background:#e6e9f0;border-radius:4px;height:10px;min-width:90px}
+.fill{background:var(--bar);height:100%;border-radius:4px}
+.fill.o{background:#d97706}
 .scroll{overflow-x:auto}
-@media(max-width:600px){.bar{flex-wrap:wrap}.bar .name{flex:1 0 100%}}
+.q{border-left:3px solid var(--blue);padding-left:10px;margin:8px 0}
+.sel{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+select{font:inherit;font-size:.85rem;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.rev{padding:12px 0;border-bottom:1px solid var(--line)}
+.rev .meta{font-size:.78rem;color:var(--mute)}
+.rev p{margin:4px 0 6px}
+.hl{font-size:1.05rem}
+ul{padding-left:20px}
+@media(max-width:600px){h1{font-size:1.9rem}.card{padding:14px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="small" style="letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:600">Unsettled · discovery engine</div>
+<div class="kick">Discovery engine</div>
 <h1>Why do shared expenses stay open?</h1>
-<p class="sub">An AI-assisted reading of public Splitwise reviews from Indian store pages, with Settle Up reviews as a comparison and a few public blogs. Checked by code and by people. Goal: understand what holds back expenses fully settled within 7 days.</p>
+<p class="lede">Public Splitwise and Settle Up reviews from Indian store pages and a few public blogs, labelled by AI against a fixed codebook, checked by code, compared with our survey, and turned into opportunity areas you can question.</p>
 <div id="testbanner" class="banner" style="display:none">TEST DATA: these numbers come from a keyword stand-in, not from the AI. Do not quote them.</div>
+<div class="tiles" id="tiles"></div>
 
-<section id="s1"><h2>1. Headline</h2><div id="headline" class="big">Loading…</div></section>
+<div class="card"><h2>Headline</h2><div id="headline" class="hl">Loading…</div></div>
 
-<section id="s2"><h2>2. Try it on your own text</h2>
-<p class="sub">Paste a review or a post. The AI labels it. Then code checks the label and the quote. Nothing is saved.</p>
-<textarea id="tryText" maxlength="1500" placeholder="Example: I paid for the whole trip and two friends still haven't sent their share. Feels awkward to ask."></textarea>
-<div style="margin:8px 0"><button id="tryBtn">Label this text</button> <button class="alt" id="ex1">Use an example</button></div>
-<div id="tryOut" class="small"></div></section>
+<div class="card"><h2>How the workflow runs</h2>
+<div class="steps">
+<div class="step"><i>1</i><b>Collect</b>Public Play Store and App Store reviews (India), plus 12 public blog and forum passages.</div>
+<div class="step"><i>2</i><b>Sample</b>700 reviews that mention paying or owing, plus 300 chosen at random for an honest base rate.</div>
+<div class="step ai"><i>3</i><b>Label with AI</b>Gemini fills a fixed form: relevance, themes, group type, delay, and one quote.</div>
+<div class="step"><i>4</i><b>Check by code</b>Code rejects labels outside the codebook or quotes not found word for word.</div>
+<div class="step"><i>5</i><b>Compare</b>Reviews are set against our survey and interviews, because quiet settlers never write reviews.</div>
+<div class="step ai"><i>6</i><b>Rank</b>Opportunity areas are ranked. A person sets how much the product can change each one.</div>
+</div>
+<div class="small" id="runnote"></div></div>
 
-<section id="s3"><h2>3. What do people talk about?</h2>
-<p class="sub">Only reviews that touch settling or adding expenses. Share of those reviews that mention each theme. Complainers write more, so low-star and high-star reviews are shown apart.</p>
-<div id="themes"></div></section>
+<div class="card" id="s2"><h2>Try the engine on your own text</h2>
+<p class="sub">Paste a review or a post. The AI labels it, then code checks the label and the quote. Nothing is saved.</p>
+<div class="pills"><button class="pill" data-ex="I paid for the whole trip upfront. Two friends said they will send their share next week, it has been a month. Feels awkward to ask again.">Trip, friends not paying</button><button class="pill" data-ex="The balance shows I owe 400 but I already paid cash last week. Now the app is wrong and my flatmate is confused.">Paid cash, balance wrong</button><button class="pill" data-ex="Great app, love the clean design. Would recommend.">Plain praise</button></div>
+<textarea id="tryText" maxlength="1500" placeholder="Example: I paid for the whole trip and two friends still haven't sent their share."></textarea>
+<div style="margin:10px 0"><button class="main" id="tryBtn">Label this text</button></div>
+<div id="tryOut" class="small"></div></div>
 
-<section id="s4"><h2>4. Reviews vs our survey</h2>
-<p class="sub">Reviews come from people who chose to write. The survey asked 25 people who recently shared an expense, including quick settlers. Where they differ, trust the survey for "how many".</p>
-<div id="survey"></div></section>
+<div class="card" id="s3"><h2>What do people talk about?</h2>
+<p class="sub">Only reviews that touch settling or adding expenses. <b>Share</b> is the part of those reviews that mention the theme. Complainers write more, so low-star and high-star reviews are shown apart.</p>
+<div class="scroll" id="themes"></div></div>
 
-<section id="s5"><h2>5. Opportunity table</h2>
-<p class="sub">Score = share of reviews × how directly it moves the metric (direct 1, indirect 0.5) × how much the product can change it (1 to 3). The last one is set by a person, with a reason. It stays blank until we set it.</p>
-<div class="scroll" id="opp"></div></section>
+<div class="card" id="s4"><h2>Reviews vs our survey</h2>
+<p class="sub">Reviews come from people who chose to write. The survey asked 25 people who recently shared an expense, including quick settlers. For "how many", trust the survey.</p>
+<div id="survey"></div></div>
 
-<section id="s6"><h2>6. Checks</h2><div id="checks"></div></section>
+<div class="card" id="s5"><h2>Where the opportunity is</h2>
+<p class="sub">Score = share × how directly it moves the metric (direct 1, indirect 0.5) × how much the product can change it (1 to 3). The last number and its reason were set by a person, not the AI. Praise is left out because it is not a problem.</p>
+<div class="scroll" id="opp"></div></div>
 
-<section id="s7"><h2>7. What this cannot tell us</h2>
+<div class="card" id="s6"><h2>Checking the engine</h2><div id="checks"></div></div>
+
+<div class="card" id="s8"><h2>Read the evidence</h2>
+<div class="sel"><select id="fTheme"></select><select id="fRel"><option value="rel">Settling-related</option><option value="direct">Direct only</option><option value="all">All labelled</option></select><select id="fApp"><option value="">Any source</option><option value="splitwise">Splitwise reviews</option><option value="settleup">Settle Up reviews</option><option value="other">Blogs and forums</option></select><select id="fStar"><option value="">Any stars</option><option value="low">1–2 stars</option><option value="high">4–5 stars</option></select></div>
+<div class="small" id="evCount"></div><div id="evList"></div></div>
+
+<div class="card" id="s7"><h2>What this cannot tell us</h2>
 <ul>
 <li>People who settled quietly do not write reviews. Reviews cannot show them. Only the survey and interviews can.</li>
 <li>Most reviews do not talk about settling at all. Settling is a small part of what people write.</li>
-<li>The AI makes mistakes. We checked it against 30 reviews we labelled by hand. See section 6.</li>
+<li>The AI makes mistakes. We checked it against 30 reviews we labelled by hand.</li>
 <li>Counts are a starting list of themes. They are not the size of the problem.</li>
-</ul></section>
+</ul></div>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -82,7 +118,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const nice=s=>String(s).replace(/_/g,' ');
 let CB,R,S,G,INF={},mock=false;
 async function j(u){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch(e){return null}}
-function bars(rows,cls){return rows.map(r=>`<div class="bar"><div class="name">${esc(r.name)}</div><div class="track"><div class="fill ${cls||''}" style="width:${Math.min(100,r.pct)}%"></div></div><div class="val">${esc(r.val)}</div></div>`).join('')}
+function bars(rows,cls){return '<table>'+rows.map(r=>`<tr><td style="width:38%">${esc(r.name)}</td><td><div class="track"><div class="fill ${cls||''}" style="width:${Math.min(100,r.pct)}%"></div></div></td><td class="n">${esc(r.val)}</td></tr>`).join('')+'</table>'}
 async function init(){
   CB=(await j('data/codebook.json'));
   R=await j('data/results.json'); if(!R){R=await j('data/results.mock.json'); mock=!!R}
@@ -96,17 +132,18 @@ function render(){
   const ok=R.items.filter(i=>i.label&&i.app!=='other');const extra=R.items.filter(i=>i.label&&i.app==='other');
   const mk=app=>{const r=ok.filter(i=>i.in_random&&i.app===app);const d=r.filter(i=>i.label.relevance_to_metric==='direct').length;const a=r.filter(i=>i.label.relevance_to_metric!=='none').length;return {n:r.length,d,a}};
   const sw=mk('splitwise'),su=mk('settleup');const rnd=ok.filter(i=>i.in_random);
-  $('headline').innerHTML=`${R.meta.sampling&&rnd.length<R.meta.sampling.random_used?`<span class="small">Preliminary: ${rnd.length} of ${R.meta.sampling.random_used} random reviews labelled so far.</span><br>`:''}In a <b>random</b> sample of ${sw.n} Splitwise reviews, only <b>${pct(sw.d,sw.n)}</b> talk about paying back, owing or balances directly, and <b>${pct(sw.a,sw.n)}</b> touch settling at all. <span class="small">Most reviews do not talk about settling at all. Settle Up, our comparison app (${su.n} random reviews): ${pct(su.a,su.n)} touch settling. ${ok.length} reviews labelled in all.</span>`;
+  $('headline').innerHTML=`${R.meta.sampling&&rnd.length<R.meta.sampling.random_used?`<span class="small">Preliminary: ${rnd.length} of ${R.meta.sampling.random_used} random reviews labelled so far.</span><br>`:''}In a <b>random</b> sample of ${sw.n} Splitwise reviews, only <b>${pct(sw.d,sw.n)}</b> talk about paying back, owing or balances directly, and <b>${pct(sw.a,sw.n)}</b> touch settling at all. <span class="small">Most reviews do not talk about settling at all. Settle Up, our comparison app (${su.n} random reviews): ${pct(su.a,su.n)} touch settling.</span>`;
   const rel=ok.filter(i=>i.label.relevance_to_metric!=='none');
+  const T=(a,b)=>`<div class="tile"><b>${a}</b><span>${b}</span></div>`;
+  $('tiles').innerHTML=T('6,344','unique reviews collected')+T(R.meta.labelled,'labelled by AI')+T(rel.length,'about settling or adding')+T(pct(sw.d,sw.n),'of random Splitwise reviews talk about owing or balances')+T(S?S.n_usable:'–','survey answers');
+  $('runnote').textContent=`Labelled with ${R.meta.model}. Codebook v${R.meta.codebook_version||'0.3'}.`;
   const themes=CB.fields.themes;
   const share=(set,t)=>set.length?set.filter(i=>i.label.themes.includes(t)).length/set.length:0;
   const low=rel.filter(i=>i.rating&&i.rating<=2), high=rel.filter(i=>i.rating&&i.rating>=4);
   const rows=themes.map(t=>({t,all:share(rel,t),low:share(low,t),high:share(high,t),n:rel.filter(i=>i.label.themes.includes(t)).length})).filter(r=>r.n>0).sort((a,b)=>b.all-a.all);
-  $('themes').innerHTML=`<div class="small">${rel.length} relevant reviews. Low stars (1–2): ${low.length}. High stars (4–5): ${high.length}.</div>`+
-    rows.map(r=>`<div style="margin:10px 0"><b>${esc(nice(r.t))}</b> <span class="small">${r.n} reviews · ${esc(CB.theme_definitions[r.t]||'')}</span>`+
-    bars([{name:'All relevant',pct:r.all*100,val:pct(r.n,rel.length)},{name:'Low stars (1–2)',pct:r.low*100,val:pct(low.filter(i=>i.label.themes.includes(r.t)).length,low.length)},{name:'High stars (4–5)',pct:r.high*100,val:pct(high.filter(i=>i.label.themes.includes(r.t)).length,high.length)}])+
-    `${(()=>{const q=rel.find(i=>i.label.themes.includes(r.t)&&i.label.quote);return q?`<div class="q">“${esc(q.label.quote)}” <span class="small">${esc(q.id)}</span></div>`:''})()}</div>`).join('');
-  if(extra.length){$('themes').innerHTML+=`<h3 style="font-size:1rem;margin-top:18px">Blogs and forums (${extra.length} passages, kept apart)</h3><p class="small">These are mostly brand and expert writing, not everyday users. We read them for how the problem is framed, and do not mix them into the review counts above.</p>`+extra.map(i=>`<div class="q"><b>${esc(i.source)}</b> · ${i.label.themes.map(t=>esc(nice(t))).join(', ')||'not relevant'}${i.label.quote?`<br>“${esc(i.label.quote)}”`:''}</div>`).join('')}
+  $('themes').innerHTML=`<div class="small" style="margin-bottom:6px">${rel.length} relevant reviews. Low stars (1–2): ${low.length}. High stars (4–5): ${high.length}.</div><table><tr><th>Theme</th><th class="n">Reviews</th><th class="n">Share</th><th>Share bar</th><th class="n">1–2 stars</th><th class="n">4–5 stars</th></tr>`+
+    rows.map(r=>`<tr><td>${esc(nice(r.t))}<div class="small">${esc(CB.theme_definitions[r.t]||'')}</div></td><td class="n">${r.n}</td><td class="n">${pct(r.n,rel.length)}</td><td><div class="track"><div class="fill" style="width:${Math.min(100,r.all*100)}%"></div></div></td><td class="n">${pct(low.filter(i=>i.label.themes.includes(r.t)).length,low.length)}</td><td class="n">${pct(high.filter(i=>i.label.themes.includes(r.t)).length,high.length)}</td></tr>`).join('')+`</table>`;
+  if(extra.length){$('themes').innerHTML+=`<h3 style="font-size:1rem;margin-top:18px;font-weight:500">Blogs and forums (${extra.length} passages, kept apart)</h3><p class="small">These are mostly brand and expert writing, not everyday users. We read them for how the problem is framed, and do not mix them into the review counts above.</p>`+extra.map(i=>`<div class="q"><b>${esc(i.source)}</b> · ${i.label.themes.map(t=>esc(nice(t))).join(', ')||'not relevant'}${i.label.quote?`<br>“${esc(i.label.quote)}”`:''}</div>`).join('')}
   // survey
   if(S){
     const slow=S.slow_reasons.map(x=>({name:x.label,pct:100*x.n/(S.n_usable-S.fast_within_7_days),val:x.n+' of '+S.n_usable}));
@@ -116,16 +153,12 @@ function render(){
   }
   // opportunity
   const w={direct:1,indirect:.5};
-  let local={};try{local=JSON.parse(localStorage.getItem('infl')||'{}')}catch(e){}
-  const saved={...INF,...local};
+  const saved={...INF};
   const opp0=rows.filter(r=>r.t!=='praise_simplicity').map(r=>{const n=rel.filter(i=>i.label.themes.includes(r.t));const rw=n.reduce((a,i)=>a+w[i.label.relevance_to_metric],0)/n.length;return {t:r.t,share:r.all,rw}});
   const sc=o=>{const s=saved[o.t];return s&&s.v?o.share*o.rw*s.v:-1};
   const opp=opp0.sort((a,b)=>sc(b)-sc(a));
-  function drawOpp(){
-    $('opp').innerHTML=`<table><tr><th>Theme</th><th>Share</th><th>Relevance</th><th>Influence 1–3</th><th>Reason (one line)</th><th>Score</th></tr>`+opp.map(o=>{const s=saved[o.t]||{};const sc=s.v?(o.share*o.rw*s.v*100).toFixed(1):'–';return `<tr><td>${esc(nice(o.t))}</td><td>${pct(o.share,1)}</td><td>${o.rw.toFixed(2)}</td><td><input class="inf" type="number" min="1" max="3" value="${s.v||''}" data-t="${o.t}"></td><td><input class="why" value="${esc(s.why||'')}" data-t="${o.t}" data-w="1"></td><td>${sc}</td></tr>`}).join('')+`</table><p class="small">Influence scores and reasons were set by a person, not by the AI. Praise is left out because it is not a problem. Themes without a score have not been rated yet.</p>`;
-    document.querySelectorAll('#opp input').forEach(el=>el.onchange=()=>{const t=el.dataset.t;saved[t]=saved[t]||{};if(el.dataset.w)saved[t].why=el.value;else saved[t].v=Math.max(1,Math.min(3,+el.value||0))||undefined;try{localStorage.setItem('infl',JSON.stringify(saved))}catch(e){}drawOpp()});
-  }
-  drawOpp();
+  const mx=Math.max(1,...opp.map(o=>{const s=saved[o.t];return s&&s.v?o.share*o.rw*s.v:0}));
+  $('opp').innerHTML=`<table><tr><th>Theme</th><th class="n">Share</th><th class="n">Influence 1–3</th><th>Opportunity</th><th>Can the product change it? (our reason)</th></tr>`+opp.map(o=>{const s=saved[o.t]||{};const v=s.v?o.share*o.rw*s.v:0;return `<tr><td>${esc(nice(o.t))}</td><td class="n">${pct(o.share,1)}</td><td class="n">${s.v||'not rated'}</td><td><div class="track"><div class="fill" style="width:${v?100*v/mx:0}%"></div></div></td><td>${esc(s.why||'')}</td></tr>`}).join('')+`</table>`;
   // checks
   const m=R.meta;let c=`<table><tr><th>Check</th><th>Result</th></tr>
   <tr><td>Labels valid on the first try</td><td>${m.first_try_valid} of ${m.labelled}</td></tr>
@@ -139,8 +172,17 @@ function render(){
   <p class="small">Earlier prompts on the same 30 reviews: v2 relevance 19/30, themes 8/14. v3 relevance 16/30, themes 12/14. v4 (latest) relevance ${s.relevance_exact[0]}/30, themes ${s.theme_in_ai_themes[0]}/14. We tuned on these same 30, so the scores look better than they truly are.</p><details><summary>Where the AI disagreed with us (${G.disagreements.length})</summary>`+G.disagreements.map(d=>`<div class="q"><b>${esc(d.id)}</b> we said <b>${esc(d.human.relevance)}</b>, AI said <b>${esc(d.ai.relevance_to_metric)}</b><br>${esc(d.text)}</div>`).join('')+`</details>`}
   else c+='<p class="small">Golden-set results not added yet.</p>';
   $('checks').innerHTML=c;
+  const all=R.items.filter(i=>i.label);
+  $('fTheme').innerHTML='<option value="">Any theme</option>'+themes.map(t=>`<option value="${t}">${esc(nice(t))}</option>`).join('');
+  const drawEv=()=>{
+    const th=$('fTheme').value,rl=$('fRel').value,ap=$('fApp').value,st=$('fStar').value;
+    const m=all.filter(i=>(!th||i.label.themes.includes(th))&&(rl==='all'||(rl==='direct'?i.label.relevance_to_metric==='direct':i.label.relevance_to_metric!=='none'))&&(!ap||i.app===ap)&&(!st||(st==='low'?i.rating&&i.rating<=2:i.rating&&i.rating>=4)));
+    $('evCount').textContent=`${m.length} items match. Showing the first 40.`;
+    $('evList').innerHTML=m.slice(0,40).map(i=>`<div class="rev"><div class="meta">${i.rating?'★'.repeat(i.rating)+' · ':''}${esc(i.date||'')} · ${esc(i.id)} · ${esc(i.app==='other'?i.source:i.app)}</div><p>${esc(i.text)}</p>${i.label.themes.map(t=>`<span class="tag b">${esc(nice(t))}</span>`).join('')}<span class="tag">${esc(nice(i.label.relevance_to_metric))}</span><span class="tag">${esc(nice(i.label.group_type))}</span></div>`).join('');
+  };
+  ['fTheme','fRel','fApp','fStar'].forEach(id=>$(id).onchange=drawEv);drawEv();
 }
-$('ex1').onclick=()=>{$('tryText').value="I paid for the whole trip upfront. Two friends said they will send their share next week, it has been a month. Feels awkward to ask again."};
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{$('tryText').value=b.dataset.ex});
 $('tryBtn').onclick=async()=>{
   const out=$('tryOut'),b=$('tryBtn');out.textContent='Labelling…';b.disabled=true;
   try{
@@ -148,7 +190,7 @@ $('tryBtn').onclick=async()=>{
     const d=await r.json();
     if(d.error){out.textContent=d.error}
     else if(!d.ok){out.innerHTML=`<div class="banner">The checker rejected the AI's answer (${esc(d.reasons.join(', '))}). We show nothing instead of guessing.</div>`}
-    else{const l=d.label;out.innerHTML=`<div class="chips"><span class="chip">${esc(nice(l.relevance_to_metric))} relevance</span>`+l.themes.map(t=>`<span class="chip">${esc(nice(t))}</span>`).join('')+`<span class="chip o">${esc(nice(l.journey_stage))}</span><span class="chip">group: ${esc(l.group_type)}</span><span class="chip">delay: ${esc(l.mentions_delay)}</span><span class="chip">paid outside app: ${esc(l.mentions_paid_outside_app)}</span><span class="chip">confidence: ${esc(l.confidence)}</span></div>`+(l.quote?`<div class="q">“${esc(l.quote)}” <span class="small">(checked: found word for word)</span></div>`:'')+(l.unmet_need_text?`<div>Unmet need: ${esc(l.unmet_need_text)}</div>`:'')+`<div class="small">${d.attempts} attempt(s) · ${d.ms} ms</div>`}
+    else{const l=d.label;out.innerHTML=`<div><span class="tag b">${esc(nice(l.relevance_to_metric))} relevance</span>`+l.themes.map(t=>`<span class="tag b">${esc(nice(t))}</span>`).join('')+`<span class="tag o">${esc(nice(l.journey_stage))}</span><span class="tag b">group: ${esc(l.group_type)}</span><span class="tag b">delay: ${esc(l.mentions_delay)}</span><span class="tag b">paid outside app: ${esc(l.mentions_paid_outside_app)}</span><span class="tag b">confidence: ${esc(l.confidence)}</span></div>`+(l.quote?`<div class="q">“${esc(l.quote)}” <span class="small">(checked: found word for word)</span></div>`:'')+(l.unmet_need_text?`<div>Unmet need: ${esc(l.unmet_need_text)}</div>`:'')+`<div class="small">${d.attempts} attempt(s) · ${d.ms} ms</div>`}
   }catch(e){out.textContent='Could not reach the server. Please try again.'}
   b.disabled=false;
 };

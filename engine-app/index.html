@@ -105,7 +105,7 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:10px 16px 40p
 </style>
 </head>
 <body>
-<nav><div class="in"><div class="brand"><span class="dot"></span>Unsettled</div><div class="links"><a href="#answer">Answer</a><a href="#how">How it works</a><a href="#try">Try it</a><a href="#themes">Themes</a><a href="#survey">Survey</a><a href="#opp">Where to act</a><a href="#trust">Trust</a><a href="#reviews">Reviews</a></div></div></nav>
+<nav><div class="in"><div class="brand"><span class="dot"></span>Unsettled</div><div class="links"><a href="#answer">Answer</a><a href="#how">How it works</a><a href="#try">Try it</a><a href="#themes">Themes</a><a href="#stores">Stores</a><a href="#survey">Survey</a><a href="#opp">Where to act</a><a href="#trust">Trust</a><a href="#reviews">Reviews</a></div></div></nav>
 <header class="hero"><div class="in">
 <div><span class="pillk">Discovery engine · shared expenses in India</span>
 <h1>Why do shared expenses <em>stay open?</em></h1>
@@ -138,6 +138,8 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:10px 16px 40p
 
 <section id="themes"><div class="eyebrow">What people talk about</div><h2>Balance trust is the big one</h2><p class="sub">Only reviews that touch settling or adding expenses. Tap a theme to read the reviews behind it. Complainers write more, so low-star and high-star shares are shown too.</p>
 <div class="card" id="themeList"></div><div id="blogs"></div></section>
+
+<section id="stores"><div class="eyebrow">One store or two?</div><h2>App Store against Play Store</h2><p class="sub">A check that the picture is not just one store. Splitwise reviews only, using the labelled reviews we have.</p><div class="card" id="storeBox"></div></section>
 
 <section id="survey"><div class="eyebrow">Reviews against people</div><h2>What the survey adds</h2><p class="sub">Reviews come from people who chose to write. We asked 25 people who recently shared an expense, quick settlers included. For "how many", trust the survey.</p>
 <div class="card" id="surveyBox"></div></section>
@@ -219,6 +221,12 @@ function render(){
     rr.filter(i=>i.label.quote).slice(0,6).map(i=>`<div class="q">“${esc(i.label.quote)}” <span class="small">${esc(i.source)}</span></div>`).join('')+'</div>'}
   if(blogs.length)bh+=`<div class="card" style="margin-top:14px"><h3 style="margin:0 0 4px">Blogs and forums (${blogs.length} passages, kept apart)</h3><p class="small">Mostly brand and expert writing, not everyday users. We read them for how the problem is framed and do not mix them into the review counts.</p>`+blogs.map(i=>`<div class="q"><b>${esc(i.source)}</b> · ${i.label.themes.map(t=>esc(nice(t))).join(', ')||'not relevant'}${i.label.quote?`<br>“${esc(i.label.quote)}”`:''}</div>`).join('')+'</div>';
   $('blogs').innerHTML=bh;
+  // stores
+  (()=>{const sw=ok.filter(i=>i.app==='splitwise');const g=[['App Store',sw.filter(i=>i.source==='app_store')],['Play Store',sw.filter(i=>i.source!=='app_store')]];
+    const tt=['balance_trust_or_doubt','settle_friction','settle_method_in_app','settle_method_outside_app','praise_simplicity'];
+    const stat=s=>{const r=s.filter(i=>i.label.relevance_to_metric!=='none');return {n:s.length,r:r.length,th:t=>pct(r.filter(i=>i.label.themes.includes(t)).length,r.length)}};
+    const a=stat(g[0][1]),b=stat(g[1][1]);
+    $('storeBox').innerHTML=`<div class="grid2"><div class="kv"><small>App Store reviews labelled</small><b>${a.n}</b></div><div class="kv"><small>Touch settling (App Store)</small><b>${pct(a.r,a.n)}</b></div><div class="kv"><small>Play Store reviews labelled</small><b>${b.n}</b></div><div class="kv"><small>Touch settling (Play Store)</small><b>${pct(b.r,b.n)}</b></div></div><table style="margin-top:12px"><tr><th>Theme</th><th class="n">App Store</th><th class="n">Play Store</th></tr>`+tt.map(t=>`<tr><td>${esc(nice(t))}</td><td class="n">${a.th(t)}</td><td class="n">${b.th(t)}</td></tr>`).join('')+`</table><p class="small">Theme shares are of settling-related reviews. Apple's public feed gives only about 500 recent reviews, so the App Store side is small. Read the gaps as rough.</p>`})();
   // survey
   if(S){
     const dots=Array.from({length:S.n_usable},(_,k)=>`<i class="${k<S.fast_within_7_days?'on':''}"></i>`).join('');

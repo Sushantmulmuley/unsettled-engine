@@ -1,0 +1,20 @@
+{
+  "n_usable": 25,
+  "fast_within_7_days": 12,
+  "note": "Network sample of 25 people who shared an expense in the last 3 months. 14 of 25 use Splitwise. Read as 'x of 25', not as a rate for India.",
+  "slow_reasons": [
+    {"label": "Forgot / no hurry", "n": 7},
+    {"label": "No money yet", "n": 4},
+    {"label": "Plan to pay later", "n": 3},
+    {"label": "Unsure of the amount", "n": 2},
+    {"label": "Paid but not marked in app", "n": 1},
+    {"label": "Refused", "n": 1},
+    {"label": "Don't know", "n": 2}
+  ],
+  "gaps": [
+    {"label": "Added the same day", "fast": [10, 15], "other_label": "Added later (within 7 days)", "other": [0, 5]},
+    {"label": "Nothing left unsaid", "fast": [8, 10], "other_label": "Too small to bring up", "other": [0, 4]},
+    {"label": "Payer paid alone", "fast": [5, 5], "other_label": "More than one person paid", "other": [2, 10]}
+  ],
+  "payment_record_mismatch": [5, 25]
+}

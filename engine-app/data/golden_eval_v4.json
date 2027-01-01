@@ -1,0 +1,1275 @@
+{
+ "tag": "v4",
+ "model": "gemini-flash-lite-latest",
+ "prompt_sha": "2f0f5fa9cd",
+ "generated": "2026-12-30T13:08:31+00:00",
+ "summary": {
+  "items": 30,
+  "ai_labels_valid": 30,
+  "relevance_exact": [
+   20,
+   30
+  ],
+  "relevant_vs_none": [
+   24,
+   30
+  ],
+  "theme_in_ai_themes": [
+   10,
+   14
+  ],
+  "theme_is_ai_top": [
+   10,
+   14
+  ],
+  "group_type_exact": [
+   13,
+   14
+  ],
+  "first_try_valid": 30
+ },
+ "disagreements": [
+  {
+   "id": "G01",
+   "text": "very helpful for groups where individuals spend with a variety within the group.",
+   "human": {
+    "relevance": "indirect",
+    "theme": "praise_simplicity",
+    "group_type": "unclear",
+    "relevance_first_pass": "direct"
+   },
+   "ai": {
+    "relevance_to_metric": "none",
+    "journey_stage": "not_about_the_journey",
+    "themes": [],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   }
+  },
+  {
+   "id": "G03",
+   "text": "I just want to split expenses and want to know who owes how much. asking to share contact details is nonsensical",
+   "human": {
+    "relevance": "direct",
+    "theme": "group_not_on_app",
+    "group_type": "unclear"
+   },
+   "ai": {
+    "relevance_to_metric": "indirect",
+    "journey_stage": "adding_expense",
+    "themes": [
+     "group_not_on_app"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "Do not ask for contact details to split expenses.",
+    "quote": "asking to share contact details is nonsensical",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   }
+  },
+  {
+   "id": "G09",
+   "text": "Fantastic idea and a great capability, unfortunately the mechanisms to connect banks are quite limited for UK users with none of my banks available. The simple and obvious thinks like currency convert being stuck behind the paywall is also a shame, as is the inability to have multiple trip benefits ",
+   "human": {
+    "relevance": "indirect",
+    "theme": "pricing_or_limits",
+    "group_type": "unclear"
+   },
+   "ai": {
+    "relevance_to_metric": "none",
+    "journey_stage": "not_about_the_journey",
+    "themes": [],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   }
+  },
+  {
+   "id": "G12",
+   "text": "use it to split rent and utilities for 3 years now",
+   "human": {
+    "relevance": "direct",
+    "theme": "praise_simplicity",
+    "group_type": "flatmates"
+   },
+   "ai": {
+    "relevance_to_metric": "indirect",
+    "journey_stage": "adding_expense",
+    "themes": [
+     "praise_simplicity"
+    ],
+    "group_type": "flatmates",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "use it to split rent and utilities for 3 years now",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   }
+  },
+  {
+   "id": "G18",
+   "text": "confusing UI, couldn't connect to my bank nor find relevant information about the user I'm owed.",
+   "human": {
+    "relevance": "none",
+    "theme": null,
+    "group_type": null
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "balance_trust_or_doubt"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "payer",
+    "unmet_need_text": "Easier bank connection and user lookup",
+    "quote": "couldn't connect to my bank nor find relevant information about the user I'm owed",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   }
+  },
+  {
+   "id": "G19",
+   "text": "Makes traveling with a group more simple and pleasant! One person can pick up a tab or make a reservation, and easily share with the group (or individuals) to ensure everything comes out even in the end, with no stress, hard feelings or math! Works with different currencies too, which has been very ",
+   "human": {
+    "relevance": "direct",
+    "theme": "praise_simplicity",
+    "group_type": "trip"
+   },
+   "ai": {
+    "relevance_to_metric": "none",
+    "journey_stage": "not_about_the_journey",
+    "themes": [],
+    "group_type": "trip",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "Makes traveling with a group more simple and pleasant!",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   }
+  },
+  {
+   "id": "G25",
+   "text": "Since few days i am facing automatic settlement issue in splitwise. Bills for entire month has gone wrong and has got settled automatically. Now I don't have the track of the amount how much to pay to whom. Kindly find some solution for this. This is causing a nightmare for splitting bills among us.",
+   "human": {
+    "relevance": "indirect",
+    "theme": null,
+    "group_type": null,
+    "note": "rule says direct; researcher kept own label"
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "balance_trust_or_doubt",
+     "settle_friction"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "Fix automatic settlement bug and restore correct tracking of amounts owed.",
+    "quote": "Since few days i am facing automatic settlement issue in splitwise.",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   }
+  },
+  {
+   "id": "G28",
+   "text": "This is a great app and extremely useful but you absolutely NEED TO start a feature where if somebody has not payed their share, the app should sent auto notifications saying: Hey! You have unpaid balances! Tap to settle up! - so that we don't have to personally remind someone",
+   "human": {
+    "relevance": "indirect",
+    "theme": null,
+    "group_type": null,
+    "note": "rule says direct; researcher kept own label"
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "reminders_feature",
+     "social_awkwardness",
+     "praise_simplicity"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "yes",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "payer",
+    "unmet_need_text": "Auto notifications for unpaid balances so we do not have to remind people personally",
+    "quote": "if somebody has not payed their share, the app should sent auto notifications saying: Hey! You have unpaid balances!",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "others_pay_soon",
+    "said_outside_app": "yes",
+    "who_is_slow": "person_who_owes"
+   }
+  },
+  {
+   "id": "G29",
+   "text": "in love waiting three days for money to clear in a stupid app I use once a year to share costs of a yearly camping trip. Zelle is faster, free, more secure, and easier to use for reimbursement than split wise.",
+   "human": {
+    "relevance": "none",
+    "theme": null,
+    "group_type": null,
+    "note": "rule says direct; researcher kept own label"
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "settle_friction",
+     "settle_method_outside_app"
+    ],
+    "group_type": "trip",
+    "mentions_delay": "yes",
+    "mentions_paid_outside_app": "yes",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "waiting three days for money to clear in a stupid app",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   }
+  },
+  {
+   "id": "G30",
+   "text": "ki kahaan se settle hoga, yrr yahaan to khid hi dimaag kagaana chaahia thaa. User friendly banaao bhai ise thoda, varnaa kalki date mai mai khudka app khadaa kardungaa isse 10 gunaa achchaa",
+   "human": {
+    "relevance": "none",
+    "theme": null,
+    "group_type": null
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "settle_friction",
+     "balance_trust_or_doubt"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "payer",
+    "unmet_need_text": "Make settling intuitive and user-friendly without requiring mental effort.",
+    "quote": "ki kahaan se settle hoga",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   }
+  }
+ ],
+ "rows": [
+  {
+   "id": "G01",
+   "stars": 5,
+   "text": "very helpful for groups where individuals spend with a variety within the group.",
+   "human": {
+    "relevance": "indirect",
+    "theme": "praise_simplicity",
+    "group_type": "unclear",
+    "relevance_first_pass": "direct"
+   },
+   "ai": {
+    "relevance_to_metric": "none",
+    "journey_stage": "not_about_the_journey",
+    "themes": [],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G02",
+   "stars": 5,
+   "text": "Really great app for group holidays, worth getting Pro occasionally to remove the limits 👏",
+   "human": {
+    "relevance": "none",
+    "theme": null,
+    "group_type": null,
+    "relevance_first_pass": "direct"
+   },
+   "ai": {
+    "relevance_to_metric": "none",
+    "journey_stage": "not_about_the_journey",
+    "themes": [],
+    "group_type": "trip",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "Really great app for group holidays, worth getting Pro occasionally to remove the limits 👏",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G03",
+   "stars": 1,
+   "text": "I just want to split expenses and want to know who owes how much. asking to share contact details is nonsensical",
+   "human": {
+    "relevance": "direct",
+    "theme": "group_not_on_app",
+    "group_type": "unclear"
+   },
+   "ai": {
+    "relevance_to_metric": "indirect",
+    "journey_stage": "adding_expense",
+    "themes": [
+     "group_not_on_app"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "Do not ask for contact details to split expenses.",
+    "quote": "asking to share contact details is nonsensical",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G04",
+   "stars": 1,
+   "text": "Cash grab. Continual regression in utility; constant interstitials asking for users to upgrade. Edit: got even worse in 2025. Now charges for receipt upload. Will switch to a new platform.",
+   "human": {
+    "relevance": "none",
+    "theme": null,
+    "group_type": null
+   },
+   "ai": {
+    "relevance_to_metric": "none",
+    "journey_stage": "not_about_the_journey",
+    "themes": [],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G05",
+   "stars": 1,
+   "text": "I used the free version of this app a few years ago and it was great, just what was needed. I tried using it again recently and the free version is unusable. the fact that they have placed a daily entry cap on the free version is a huge slap in the face to their users. I will never give this app another chance after this trip.",
+   "human": {
+    "relevance": "none",
+    "theme": null,
+    "group_type": null
+   },
+   "ai": {
+    "relevance_to_metric": "none",
+    "journey_stage": "not_about_the_journey",
+    "themes": [],
+    "group_type": "trip",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G06",
+   "stars": 4,
+   "text": "one of the best ever app created by mankind for splitting bills",
+   "human": {
+    "relevance": "none",
+    "theme": null,
+    "group_type": null
+   },
+   "ai": {
+    "relevance_to_metric": "none",
+    "journey_stage": "not_about_the_journey",
+    "themes": [],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G07",
+   "stars": 2,
+   "text": "Used to be good when it was free. Now transactions are limited. Just use Settle Up. It's free and it's better.",
+   "human": {
+    "relevance": "none",
+    "theme": null,
+    "group_type": null
+   },
+   "ai": {
+    "relevance_to_metric": "none",
+    "journey_stage": "not_about_the_journey",
+    "themes": [],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G08",
+   "stars": 1,
+   "text": "Not impressed. Took almost 2 weeks for Splitwise to make payment to those I owed even though I paid what I owed right away & my account was debited on day 1 (there was plenty in my account to cover the withdrawal). I felt like it made it seem that I was slow in paying, which I never am. I would refuse to use Splitwise again, & make other arrangements. Couldn't wait to delete this app.",
+   "human": {
+    "relevance": "direct",
+    "theme": "settle_friction",
+    "group_type": "unclear"
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "settle_friction",
+     "settle_method_in_app"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "yes",
+    "mentions_paid_outside_app": "no",
+    "who_speaks": "person_who_owes",
+    "unmet_need_text": "Faster transfer of payments made through the app to creditors",
+    "quote": "Took almost 2 weeks for Splitwise to make payment",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G09",
+   "stars": 3,
+   "text": "Fantastic idea and a great capability, unfortunately the mechanisms to connect banks are quite limited for UK users with none of my banks available. The simple and obvious thinks like currency convert being stuck behind the paywall is also a shame, as is the inability to have multiple trip benefits from Pro - that might be worth paying for, but once a year is useless.",
+   "human": {
+    "relevance": "indirect",
+    "theme": "pricing_or_limits",
+    "group_type": "unclear"
+   },
+   "ai": {
+    "relevance_to_metric": "none",
+    "journey_stage": "not_about_the_journey",
+    "themes": [],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G10",
+   "stars": 4,
+   "text": "quick and easy way to split money between friends for trips and expenses. They should increase the number you can enter in the free tier.",
+   "human": {
+    "relevance": "none",
+    "theme": null,
+    "group_type": null,
+    "relevance_first_pass": "direct"
+   },
+   "ai": {
+    "relevance_to_metric": "none",
+    "journey_stage": "not_about_the_journey",
+    "themes": [],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G11",
+   "stars": 2,
+   "text": "A friend asked a group of us to use this app for shared expenses like meals. After setting up, every attempt I made to pay my shares were met with messages saying that no money would be sent and that the change was only to the balance recorded in the app. Tried switching my main bank account for a Revolut account but the process kept failing. Splitwise may be useful for keeping track of who owes what but don't use this app for money transfers.",
+   "human": {
+    "relevance": "direct",
+    "theme": "settle_friction",
+    "group_type": "friends",
+    "relevance_first_pass": "indirect"
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "settle_method_in_app",
+     "balance_trust_or_doubt"
+    ],
+    "group_type": "friends",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "no",
+    "who_speaks": "person_who_owes",
+    "unmet_need_text": "Reliable money transfers inside the app",
+    "quote": "every attempt I made to pay my shares were met with messages saying that no money would be sent",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G12",
+   "stars": 5,
+   "text": "use it to split rent and utilities for 3 years now",
+   "human": {
+    "relevance": "direct",
+    "theme": "praise_simplicity",
+    "group_type": "flatmates"
+   },
+   "ai": {
+    "relevance_to_metric": "indirect",
+    "journey_stage": "adding_expense",
+    "themes": [
+     "praise_simplicity"
+    ],
+    "group_type": "flatmates",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "use it to split rent and utilities for 3 years now",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G13",
+   "stars": 5,
+   "text": "Great way to track and settle shared expenses. Love this app!",
+   "human": {
+    "relevance": "direct",
+    "theme": "praise_simplicity",
+    "group_type": "unclear"
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "praise_simplicity"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "Great way to track and settle shared expenses.",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G14",
+   "stars": 2,
+   "text": "Too many bugs, the app many times doesn't show whom do we owe how much to",
+   "human": {
+    "relevance": "direct",
+    "theme": "balance_trust_or_doubt",
+    "group_type": "unclear",
+    "relevance_first_pass": "none"
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "balance_trust_or_doubt"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "Fix bugs so balances and who we owe are shown correctly.",
+    "quote": "doesn't show whom do we owe how much to",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G15",
+   "stars": 5,
+   "text": "Amazing app, simplifying the way I travel with friends",
+   "human": {
+    "relevance": "none",
+    "theme": null,
+    "group_type": null,
+    "relevance_first_pass": "direct"
+   },
+   "ai": {
+    "relevance_to_metric": "none",
+    "journey_stage": "not_about_the_journey",
+    "themes": [],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G16",
+   "stars": 2,
+   "text": "Useful but 1 major problem - It requires you to know the email or contact numbers of the members of a group. The issue is I sometimes have groups that I don't need to get or they don't want to share their details or even cases in where they don't know their email addresses (usually older generation) and don't have contact numbers especially on different countries",
+   "human": {
+    "relevance": "indirect",
+    "theme": "group_not_on_app",
+    "group_type": "unclear"
+   },
+   "ai": {
+    "relevance_to_metric": "indirect",
+    "journey_stage": "adding_expense",
+    "themes": [
+     "group_not_on_app"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "payer",
+    "unmet_need_text": "Allow adding members without requiring their email or contact numbers.",
+    "quote": "It requires you to know the email or contact numbers of the members of a group",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "just_keep_track",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G17",
+   "stars": 5,
+   "text": "Splitwise is vital to my existence.  It remains true to what it says it does, and I’m glad they don’t go for random “oh we got to add new features, we gotta overhaul the whole UX” kind of unsettling changes.  This app is really useful and I expect it to continue to be for years to come.",
+   "human": {
+    "relevance": "none",
+    "theme": null,
+    "group_type": null,
+    "relevance_first_pass": "direct"
+   },
+   "ai": {
+    "relevance_to_metric": "none",
+    "journey_stage": "not_about_the_journey",
+    "themes": [],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G18",
+   "stars": 1,
+   "text": "confusing UI, couldn't connect to my bank nor find relevant information about the user I'm owed.",
+   "human": {
+    "relevance": "none",
+    "theme": null,
+    "group_type": null
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "balance_trust_or_doubt"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "payer",
+    "unmet_need_text": "Easier bank connection and user lookup",
+    "quote": "couldn't connect to my bank nor find relevant information about the user I'm owed",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G19",
+   "stars": 5,
+   "text": "Makes traveling with a group more simple and pleasant! One person can pick up a tab or make a reservation, and easily share with the group (or individuals) to ensure everything comes out even in the end, with no stress, hard feelings or math! Works with different currencies too, which has been very helpful on international trips.",
+   "human": {
+    "relevance": "direct",
+    "theme": "praise_simplicity",
+    "group_type": "trip"
+   },
+   "ai": {
+    "relevance_to_metric": "none",
+    "journey_stage": "not_about_the_journey",
+    "themes": [],
+    "group_type": "trip",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "Makes traveling with a group more simple and pleasant!",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G20",
+   "stars": 1,
+   "text": "This app should be a case study on how to lose your entire user base at once. Was a great app when it was free. Now, you need to pay for a pro edition to do the most basic functionality of the app, splitting payments in a group. When apps like venmo now have this functionality built in for free, you have absolutely no reason to pay for or use this app.",
+   "human": {
+    "relevance": "none",
+    "theme": null,
+    "group_type": null
+   },
+   "ai": {
+    "relevance_to_metric": "none",
+    "journey_stage": "not_about_the_journey",
+    "themes": [],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G21",
+   "stars": 4,
+   "text": "makes expenses for joint activities easy to settle",
+   "human": {
+    "relevance": "direct",
+    "theme": "praise_simplicity",
+    "group_type": "unclear"
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "praise_simplicity"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "makes expenses for joint activities easy to settle",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G22",
+   "stars": 1,
+   "text": "Not user friendly. More features needed. You cannot see the overall share of each person in group. Also payments are not simplified enough. Also there is no option to edit names once you create group. If some expense is deleted, that also is wrongly considered in your share. Many defects in application.",
+   "human": {
+    "relevance": "direct",
+    "theme": "balance_trust_or_doubt",
+    "group_type": "unclear",
+    "relevance_first_pass": "none"
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "balance_trust_or_doubt",
+     "settle_friction"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "See overall share and better payment simplification",
+    "quote": "Also payments are not simplified enough.",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G23",
+   "stars": 5,
+   "text": "Went on a recent month-long road trip to Rajasthan with 3 other friends in 2 cars. We were able to input all of our transactions in real time, and also very easily track our individual and group expenses as we went along. Once the trip was over it was. straightforward to settle the accounts between all of us, and to view all of the data accumulated over the entire duration of our trip. Using Splitwise for all of our trips going forward is a no-brainer!!",
+   "human": {
+    "relevance": "direct",
+    "theme": "praise_simplicity",
+    "group_type": "trip"
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "praise_simplicity"
+    ],
+    "group_type": "trip",
+    "mentions_delay": "no",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "payer",
+    "unmet_need_text": "",
+    "quote": "straightforward to settle the accounts between all of us",
+    "confidence": "high",
+    "group_size": "2_to_4",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G24",
+   "stars": 4,
+   "text": "Very unique and authentic money splitting app for teenagers,youngsters,elders, and for people of all ages. The simplify feature is really awesome, as it calculated the expenses amongst friends themselves instead of you doing all the effort.",
+   "human": {
+    "relevance": "direct",
+    "theme": "praise_simplicity",
+    "group_type": "unclear"
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "praise_simplicity"
+    ],
+    "group_type": "friends",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "The simplify feature is really awesome, as it calculated the expenses amongst friends themselves instead of you doing all the effort.",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G25",
+   "stars": 1,
+   "text": "Since few days i am facing automatic settlement issue in splitwise. Bills for entire month has gone wrong and has got settled automatically. Now I don't have the track of the amount how much to pay to whom. Kindly find some solution for this. This is causing a nightmare for splitting bills among us. Need urgent support and solution.",
+   "human": {
+    "relevance": "indirect",
+    "theme": null,
+    "group_type": null,
+    "note": "rule says direct; researcher kept own label"
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "balance_trust_or_doubt",
+     "settle_friction"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "unclear",
+    "unmet_need_text": "Fix automatic settlement bug and restore correct tracking of amounts owed.",
+    "quote": "Since few days i am facing automatic settlement issue in splitwise.",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G26",
+   "stars": 5,
+   "text": "I have used Splitwise for a few years. It is so helpful when traveling with a group of friends. It avoids the anxiety and awkward reminders of who owes whom. So simple and elegant.",
+   "human": {
+    "relevance": "direct",
+    "theme": null,
+    "group_type": null
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "praise_simplicity",
+     "social_awkwardness"
+    ],
+    "group_type": "trip",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "payer",
+    "unmet_need_text": "",
+    "quote": "It avoids the anxiety and awkward reminders of who owes whom.",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G27",
+   "stars": 5,
+   "text": "This is the Best for Group Cash Settlements..It can also send reminders on it's own, just incase someone forgets how much he/she owes his/her group members..",
+   "human": {
+    "relevance": "direct",
+    "theme": null,
+    "group_type": null
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "reminders_feature",
+     "praise_simplicity"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "payer",
+    "unmet_need_text": "",
+    "quote": "Best for Group Cash Settlements..It can also send reminders on it's own",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "app_will_chase",
+    "said_outside_app": "unclear",
+    "who_is_slow": "person_who_owes"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G28",
+   "stars": 3,
+   "text": "This is a great app and extremely useful but you absolutely NEED TO start a feature where if somebody has not payed their share, the app should sent auto notifications saying: Hey! You have unpaid balances! Tap to settle up! - so that we don't have to personally remind someone",
+   "human": {
+    "relevance": "indirect",
+    "theme": null,
+    "group_type": null,
+    "note": "rule says direct; researcher kept own label"
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "reminders_feature",
+     "social_awkwardness",
+     "praise_simplicity"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "yes",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "payer",
+    "unmet_need_text": "Auto notifications for unpaid balances so we do not have to remind people personally",
+    "quote": "if somebody has not payed their share, the app should sent auto notifications saying: Hey! You have unpaid balances!",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "others_pay_soon",
+    "said_outside_app": "yes",
+    "who_is_slow": "person_who_owes"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G29",
+   "stars": 1,
+   "text": "in love waiting three days for money to clear in a stupid app I use once a year to share costs of a yearly camping trip. Zelle is faster, free, more secure, and easier to use for reimbursement than split wise.",
+   "human": {
+    "relevance": "none",
+    "theme": null,
+    "group_type": null,
+    "note": "rule says direct; researcher kept own label"
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "settle_friction",
+     "settle_method_outside_app"
+    ],
+    "group_type": "trip",
+    "mentions_delay": "yes",
+    "mentions_paid_outside_app": "yes",
+    "who_speaks": "unclear",
+    "unmet_need_text": "",
+    "quote": "waiting three days for money to clear in a stupid app",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  },
+  {
+   "id": "G30",
+   "stars": 2,
+   "text": "ki kahaan se settle hoga, yrr yahaan to khid hi dimaag kagaana chaahia thaa. User friendly banaao bhai ise thoda, varnaa kalki date mai mai khudka app khadaa kardungaa isse 10 gunaa achchaa",
+   "human": {
+    "relevance": "none",
+    "theme": null,
+    "group_type": null
+   },
+   "ai": {
+    "relevance_to_metric": "direct",
+    "journey_stage": "settling",
+    "themes": [
+     "settle_friction",
+     "balance_trust_or_doubt"
+    ],
+    "group_type": "unclear",
+    "mentions_delay": "unclear",
+    "mentions_paid_outside_app": "unclear",
+    "who_speaks": "payer",
+    "unmet_need_text": "Make settling intuitive and user-friendly without requiring mental effort.",
+    "quote": "ki kahaan se settle hoga",
+    "confidence": "high",
+    "group_size": "unclear",
+    "amount_band": "unclear",
+    "expectation_after_adding": "not_stated",
+    "said_outside_app": "unclear",
+    "who_is_slow": "not_stated"
+   },
+   "rejected": null,
+   "attempts": 1,
+   "first_try_ok": true
+  }
+ ]
+}

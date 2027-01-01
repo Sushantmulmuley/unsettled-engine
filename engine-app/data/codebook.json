@@ -1,0 +1,121 @@
+{
+  "version": "0.3",
+  "purpose": "Label each public review or post so we can count and compare reasons that shared expenses stay open, against the metric: shared expenses fully settled within 7 days of being added.",
+  "fields": {
+    "relevance_to_metric": [
+      "direct",
+      "indirect",
+      "none"
+    ],
+    "journey_stage": [
+      "adding_expense",
+      "waiting_between_add_and_settle",
+      "settling",
+      "after_settling",
+      "not_about_the_journey"
+    ],
+    "themes": [
+      "add_friction",
+      "balance_trust_or_doubt",
+      "settle_method_in_app",
+      "settle_method_outside_app",
+      "settle_friction",
+      "social_awkwardness",
+      "group_not_on_app",
+      "reminders_feature",
+      "cash_timing_or_budget",
+      "payer_role_or_who_pays_first",
+      "split_fairness_unequal_share",
+      "pricing_or_limits",
+      "praise_simplicity",
+      "other"
+    ],
+    "group_type": [
+      "trip",
+      "flatmates",
+      "couple",
+      "friends",
+      "colleagues",
+      "family",
+      "unclear"
+    ],
+    "mentions_delay": [
+      "yes",
+      "no",
+      "unclear"
+    ],
+    "mentions_paid_outside_app": [
+      "yes",
+      "no",
+      "unclear"
+    ],
+    "who_speaks": [
+      "payer",
+      "person_who_owes",
+      "both",
+      "unclear"
+    ],
+    "confidence": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "group_size": [
+      "2_to_4",
+      "5_to_8",
+      "9_plus",
+      "unclear"
+    ],
+    "amount_band": [
+      "under_500",
+      "500_to_5000",
+      "over_5000",
+      "unclear"
+    ],
+    "expectation_after_adding": [
+      "others_pay_soon",
+      "just_keep_track",
+      "app_will_chase",
+      "not_stated"
+    ],
+    "said_outside_app": [
+      "yes",
+      "no",
+      "unclear"
+    ],
+    "who_is_slow": [
+      "person_who_owes",
+      "payer_not_recording",
+      "whole_group",
+      "not_stated"
+    ]
+  },
+  "theme_definitions": {
+    "add_friction": "Hard, slow or limited to add an expense (daily limits, forgetting, needing receipts, everyone must join the app).",
+    "balance_trust_or_doubt": "Doubts the amount, balance, edits, history, rounding, or simplified debts. Balances not showing or wrong.",
+    "settle_method_in_app": "Settles or tries to settle through the app or its payment links.",
+    "settle_method_outside_app": "Pays by UPI, cash or bank outside the app and may or may not record it.",
+    "settle_friction": "Marked settled without paying, partial payments, money slow to arrive, many currencies, hard to match payments to balance.",
+    "social_awkwardness": "Awkward to ask, feels petty, avoids chasing, relationship strain.",
+    "group_not_on_app": "Others will not join or use the app, or contact details are needed, so tracking breaks.",
+    "reminders_feature": "Talks about reminders or nudges (for or against).",
+    "cash_timing_or_budget": "Pays when salary arrives, short of money, budget cycle.",
+    "payer_role_or_who_pays_first": "Who pays first, who chases, top earner pays, one person carries the cost.",
+    "split_fairness_unequal_share": "Not everyone used or ate the same, so an equal split feels unfair or needs a recalculation.",
+    "pricing_or_limits": "Paywall, free-tier limits, subscription anger.",
+    "praise_simplicity": "General praise: easy, simple, helpful, with nothing specific about what goes wrong.",
+    "other": "Related to the topic but none of the above."
+  },
+  "metric_relevance_weight": {
+    "direct": 1.0,
+    "indirect": 0.5,
+    "none": 0.0
+  },
+  "new_field_notes": {
+    "group_size": "Number of people in the group, only if the text says it.",
+    "amount_band": "Rupee size of the shared cost, only if the text says it.",
+    "expectation_after_adding": "What the person expects to happen after an expense is added.",
+    "said_outside_app": "The text says people talk or message about the money outside the app (chat, call, in person).",
+    "who_is_slow": "Who the text describes as last or slowest to settle or record."
+  }
+}

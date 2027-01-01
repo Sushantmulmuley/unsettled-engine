@@ -4,112 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unsettled: why shared expenses stay open</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0d1321;--mute:#626b7f;--line:#e3e6ee;--tile:#f3f5fa;--blue:#3340e0;--blue-l:#e9ecff;--bar:#2f3fc9;--org:#b45309;--org-l:#fff1e0}
+:root{--ink:#1d2b2a;--mute:#5d6b69;--line:#ddd6c8;--paper:#faf6ee;--teal:#0f5f5a;--teal-l:#dcebe8;--warm:#c2570c;--warm-l:#fbe6d2}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff}
-h1,h2,h3{font-family:"Space Grotesk","IBM Plex Sans",system-ui,sans-serif;letter-spacing:-.01em}
-.wrap{max-width:900px;margin:0 auto;padding:24px 16px 48px}
-.kick{color:var(--blue);font-size:.8rem;font-weight:500}
-h1{font-size:2.5rem;line-height:1.08;margin:8px 0 12px;font-weight:700;max-width:640px}
-h2{font-size:1.15rem;margin:0 0 6px;font-weight:500;color:var(--ink)}
-.lede{color:var(--mute);margin:0 0 18px;max-width:640px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
-.sub{color:var(--mute);font-size:.85rem;margin:0 0 12px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+header{background:var(--teal);color:#fff;padding:28px 16px 24px}
+header .in{max-width:860px;margin:0 auto}
+.kick{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#a8d8d2}
+h1{font-size:2.1rem;line-height:1.15;margin:8px 0 10px}
+.lede{color:#d6ece8;margin:0;max-width:620px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 56px}
+.strip{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--ink);margin:0 0 8px}
+.strip div{flex:1 1 140px;padding:14px 12px 12px 0}
+.strip b{display:block;font-family:Georgia,serif;font-size:1.9rem;line-height:1.1;color:var(--teal)}
+.strip span{font-size:.8rem;color:var(--mute)}
+section{padding:22px 0 6px;border-bottom:1px solid var(--line)}
+h2{font-size:1.3rem;margin:0 0 6px}
+.num{color:var(--warm);font-family:Georgia,serif;margin-right:6px}
+.sub{color:var(--mute);font-size:.9rem;margin:0 0 12px}
 .small{font-size:.85rem;color:var(--mute)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
-.tile{background:var(--tile);border-radius:14px;padding:12px 14px}
-.tile b{display:block;font-family:"Space Grotesk",sans-serif;font-size:1.5rem;line-height:1.2}
-.tile span{font-size:.8rem;color:var(--mute)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:10px 0}
-.step{background:var(--tile);border-radius:12px;padding:10px;font-size:.8rem;position:relative}
-.step.ai{background:var(--blue-l)}
-.step b{display:block;font-size:.85rem;margin-bottom:4px}
-.step i{position:absolute;right:8px;top:6px;font-style:normal;color:#b6bccd;font-size:.8rem}
-textarea{width:100%;min-height:70px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--tile);color:var(--ink)}
-button,.pill{font:inherit}
-button.main{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer}
-button:disabled{opacity:.5}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
-.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;cursor:pointer;color:var(--ink)}
-.tag{display:inline-block;background:var(--tile);color:var(--mute);border-radius:999px;padding:1px 10px;font-size:.75rem;margin:2px 4px 2px 0}
-.tag.b{background:var(--blue-l);color:var(--blue)}
-.tag.o{background:var(--org-l);color:var(--org)}
-.banner{background:var(--org-l);border:1px solid var(--org);color:var(--org);border-radius:12px;padding:10px 12px;font-weight:600;margin:10px 0}
-table{width:100%;border-collapse:collapse;font-size:.85rem}
-th{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.hl{font-size:1.15rem;font-family:Georgia,serif}.hl .small{font-family:system-ui,sans-serif}
+ol.flow{margin:10px 0;padding:0;list-style:none;counter-reset:s}
+ol.flow li{counter-increment:s;position:relative;padding:8px 0 8px 40px;border-left:2px solid var(--teal-l);margin-left:14px}
+ol.flow li:before{content:counter(s);position:absolute;left:-15px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;text-align:center;line-height:28px;font-size:.85rem}
+ol.flow li.ai:before{background:var(--warm)}
+ol.flow b{display:block}
+textarea{width:100%;min-height:80px;font:inherit;padding:10px 12px;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)}
+button.main{background:var(--warm);color:#fff;border:0;border-radius:4px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
+button.main:disabled{opacity:.5}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.pill{font:inherit;background:transparent;border:1px solid var(--teal);border-radius:4px;padding:5px 12px;font-size:.85rem;cursor:pointer;color:var(--teal)}
+.tag{display:inline-block;background:#ece6d8;color:var(--mute);border-radius:3px;padding:1px 8px;font-size:.75rem;margin:2px 4px 2px 0}
+.tag.b{background:var(--teal-l);color:var(--teal)}
+.tag.o{background:var(--warm-l);color:var(--warm)}
+.banner{background:var(--warm-l);border:1px solid var(--warm);color:var(--warm);border-radius:4px;padding:10px 12px;font-weight:600;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600;text-align:left;padding:8px 6px;border-bottom:2px solid var(--ink)}
 td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 td.n,th.n{text-align:right;white-space:nowrap}
-.track{background:#e6e9f0;border-radius:4px;height:10px;min-width:90px}
-.fill{background:var(--bar);height:100%;border-radius:4px}
-.fill.o{background:#d97706}
+.track{background:#e9e2d3;height:12px;min-width:90px}
+.fill{background:var(--teal);height:100%}
+.fill.o{background:var(--warm)}
 .scroll{overflow-x:auto}
-.q{border-left:3px solid var(--blue);padding-left:10px;margin:8px 0}
+.q{border-left:3px solid var(--warm);padding-left:10px;margin:8px 0}
 .sel{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-select{font:inherit;font-size:.85rem;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+select{font:inherit;font-size:.85rem;padding:7px 10px;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)}
 .rev{padding:12px 0;border-bottom:1px solid var(--line)}
 .rev .meta{font-size:.78rem;color:var(--mute)}
 .rev p{margin:4px 0 6px}
-.hl{font-size:1.05rem}
 ul{padding-left:20px}
-@media(max-width:600px){h1{font-size:1.9rem}.card{padding:14px}}
+@media(max-width:600px){h1{font-size:1.7rem}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="kick">Discovery engine</div>
+<header><div class="in"><div class="kick">Unsettled · research engine</div>
 <h1>Why do shared expenses stay open?</h1>
-<p class="lede">Public Splitwise and Settle Up reviews from Indian store pages and a few public blogs, labelled by AI against a fixed codebook, checked by code, compared with our survey, and turned into opportunity areas you can question.</p>
+<p class="lede">What public Splitwise and Settle Up reviews and a few blogs say about paying back, read by AI against a fixed codebook, checked by code, and set beside our own survey.</p></div></header>
+<div class="wrap">
 <div id="testbanner" class="banner" style="display:none">TEST DATA: these numbers come from a keyword stand-in, not from the AI. Do not quote them.</div>
-<div class="tiles" id="tiles"></div>
+<div class="strip" id="tiles"></div>
 
-<div class="card"><h2>Headline</h2><div id="headline" class="hl">Loading…</div></div>
+<section><h2><span class="num">1</span>The short answer</h2><div id="headline" class="hl">Loading…</div></section>
 
-<div class="card"><h2>How the workflow runs</h2>
-<div class="steps">
-<div class="step"><i>1</i><b>Collect</b>Public Play Store and App Store reviews (India), plus 12 public blog and forum passages.</div>
-<div class="step"><i>2</i><b>Sample</b>700 reviews that mention paying or owing, plus 300 chosen at random for an honest base rate.</div>
-<div class="step ai"><i>3</i><b>Label with AI</b>Gemini fills a fixed form: relevance, themes, group type, delay, and one quote.</div>
-<div class="step"><i>4</i><b>Check by code</b>Code rejects labels outside the codebook or quotes not found word for word.</div>
-<div class="step"><i>5</i><b>Compare</b>Reviews are set against our survey and interviews, because quiet settlers never write reviews.</div>
-<div class="step ai"><i>6</i><b>Rank</b>Opportunity areas are ranked. A person sets how much the product can change each one.</div>
-</div>
-<div class="small" id="runnote"></div></div>
+<section><h2><span class="num">2</span>How it works</h2>
+<ol class="flow">
+<li><b>Collect</b>Public Play Store and App Store reviews (India), plus 12 public blog and forum passages.</li>
+<li><b>Sample</b>700 reviews that mention paying or owing, plus 300 picked at random, so we also know how common the topic really is.</li>
+<li class="ai"><b>Label with AI</b>Gemini fills a fixed form for each review: relevance, themes, group type, delay, one quote.</li>
+<li><b>Check by code</b>Code rejects any label outside the codebook, and any quote not found word for word.</li>
+<li><b>Set beside people</b>Reviews are compared with our survey and interviews, because quiet settlers never write reviews.</li>
+<li class="ai"><b>Rank</b>Themes are ranked. A person decides how much the product can change each one.</li>
+</ol>
+<div class="small" id="runnote"></div></section>
 
-<div class="card" id="s2"><h2>Try the engine on your own text</h2>
+<section id="s2"><h2><span class="num">3</span>Try it on your own text</h2>
 <p class="sub">Paste a review or a post. The AI labels it, then code checks the label and the quote. Nothing is saved.</p>
 <div class="pills"><button class="pill" data-ex="I paid for the whole trip upfront. Two friends said they will send their share next week, it has been a month. Feels awkward to ask again.">Trip, friends not paying</button><button class="pill" data-ex="The balance shows I owe 400 but I already paid cash last week. Now the app is wrong and my flatmate is confused.">Paid cash, balance wrong</button><button class="pill" data-ex="Great app, love the clean design. Would recommend.">Plain praise</button></div>
 <textarea id="tryText" maxlength="1500" placeholder="Example: I paid for the whole trip and two friends still haven't sent their share."></textarea>
 <div style="margin:10px 0"><button class="main" id="tryBtn">Label this text</button></div>
-<div id="tryOut" class="small"></div></div>
+<div id="tryOut" class="small"></div></section>
 
-<div class="card" id="s3"><h2>What do people talk about?</h2>
+<section id="s3"><h2><span class="num">4</span>What reviews talk about</h2>
 <p class="sub">Only reviews that touch settling or adding expenses. <b>Share</b> is the part of those reviews that mention the theme. Complainers write more, so low-star and high-star reviews are shown apart.</p>
-<div class="scroll" id="themes"></div></div>
+<div class="scroll" id="themes"></div></section>
 
-<div class="card" id="s4"><h2>Reviews vs our survey</h2>
+<section id="s4"><h2><span class="num">5</span>Reviews against our survey</h2>
 <p class="sub">Reviews come from people who chose to write. The survey asked 25 people who recently shared an expense, including quick settlers. For "how many", trust the survey.</p>
-<div id="survey"></div></div>
+<div id="survey"></div></section>
 
-<div class="card" id="s5"><h2>Where the opportunity is</h2>
+<section id="s5"><h2><span class="num">6</span>Where to act first</h2>
 <p class="sub">Score = share × how directly it moves the metric (direct 1, indirect 0.5) × how much the product can change it (1 to 3). The last number and its reason were set by a person, not the AI. Praise is left out because it is not a problem.</p>
-<div class="scroll" id="opp"></div></div>
+<div class="scroll" id="opp"></div></section>
 
-<div class="card" id="s6"><h2>Checking the engine</h2><div id="checks"></div></div>
+<section id="s6"><h2><span class="num">7</span>How far to trust it</h2><div id="checks"></div></section>
 
-<div class="card" id="s8"><h2>Read the evidence</h2>
+<section id="s8"><h2><span class="num">8</span>Browse the reviews</h2>
 <div class="sel"><select id="fTheme"></select><select id="fRel"><option value="rel">Settling-related</option><option value="direct">Direct only</option><option value="all">All labelled</option></select><select id="fApp"><option value="">Any source</option><option value="splitwise">Splitwise reviews</option><option value="settleup">Settle Up reviews</option><option value="other">Blogs and forums</option></select><select id="fStar"><option value="">Any stars</option><option value="low">1–2 stars</option><option value="high">4–5 stars</option></select></div>
-<div class="small" id="evCount"></div><div id="evList"></div></div>
+<div class="small" id="evCount"></div><div id="evList"></div></section>
 
-<div class="card" id="s7"><h2>What this cannot tell us</h2>
+<section id="s7" style="border-bottom:0"><h2><span class="num">9</span>What this cannot tell us</h2>
 <ul>
 <li>People who settled quietly do not write reviews. Reviews cannot show them. Only the survey and interviews can.</li>
 <li>Most reviews do not talk about settling at all. Settling is a small part of what people write.</li>
 <li>The AI makes mistakes. We checked it against 30 reviews we labelled by hand.</li>
 <li>Counts are a starting list of themes. They are not the size of the problem.</li>
-</ul></div>
+</ul></section>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -134,7 +134,7 @@ function render(){
   const sw=mk('splitwise'),su=mk('settleup');const rnd=ok.filter(i=>i.in_random);
   $('headline').innerHTML=`${R.meta.sampling&&rnd.length<R.meta.sampling.random_used?`<span class="small">Preliminary: ${rnd.length} of ${R.meta.sampling.random_used} random reviews labelled so far.</span><br>`:''}In a <b>random</b> sample of ${sw.n} Splitwise reviews, only <b>${pct(sw.d,sw.n)}</b> talk about paying back, owing or balances directly, and <b>${pct(sw.a,sw.n)}</b> touch settling at all. <span class="small">Most reviews do not talk about settling at all. Settle Up, our comparison app (${su.n} random reviews): ${pct(su.a,su.n)} touch settling.</span>`;
   const rel=ok.filter(i=>i.label.relevance_to_metric!=='none');
-  const T=(a,b)=>`<div class="tile"><b>${a}</b><span>${b}</span></div>`;
+  const T=(a,b)=>`<div><b>${a}</b><span>${b}</span></div>`;
   $('tiles').innerHTML=T('6,344','unique reviews collected')+T(R.meta.labelled,'labelled by AI')+T(rel.length,'about settling or adding')+T(pct(sw.d,sw.n),'of random Splitwise reviews talk about owing or balances')+T(S?S.n_usable:'–','survey answers');
   $('runnote').textContent=`Labelled with ${R.meta.model}. Codebook v${R.meta.codebook_version||'0.3'}.`;
   const themes=CB.fields.themes;

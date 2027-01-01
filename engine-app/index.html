@@ -122,7 +122,7 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:10px 16px 40p
 
 <section id="how"><div class="eyebrow">How it works</div><h2>Six steps, and code checks the AI</h2><p class="sub">The AI proposes. Code decides. A label that breaks the rules is thrown away and counted, never quietly fixed.</p>
 <div class="flow">
-<div class="fs"><div class="n">1</div><b>Collect</b><p>Public Play Store and App Store reviews (India) and 12 public blog and forum passages.</p></div>
+<div class="fs"><div class="n">1</div><b>Collect</b><p>Public Play Store and App Store reviews, 12 blog passages and 5 Reddit threads, all public.</p></div>
 <div class="fs"><div class="n">2</div><b>Sample</b><p>700 reviews that mention paying or owing, plus 300 at random for the base rate.</p></div>
 <div class="fs ai"><div class="n">3</div><b>Label<span class="tag-ai">AI</span></b><p>Gemini fills a fixed form: relevance, themes, group type, delay, one quote.</p></div>
 <div class="fs"><div class="n">4</div><b>Check</b><p>Code rejects labels outside the codebook and quotes not found word for word.</p></div>
@@ -210,7 +210,15 @@ function render(){
     return `<div class="trow" data-t="${r.t}"><div class="nm">${esc(nice(r.t))}<span class="df">${esc(CB.theme_definitions[r.t]||'')}</span></div><div class="bw"><div class="mt"><div class="mf ${r.t==='praise_simplicity'?'o':''}" data-w="${(r.all*100).toFixed(0)}"></div></div><div class="stars">${lo} of low-star · ${hi} of high-star</div></div><div><div class="pct">${pct(r.n,rel.length)}</div><div class="go">read ${r.n} →</div></div></div>`}).join('');
   grow($('themeList'));
   document.querySelectorAll('.trow').forEach(el=>el.onclick=()=>{$('fTheme').value=el.dataset.t;$('fRel').value='rel';drawEv();$('reviews').scrollIntoView()});
-  if(extra.length)$('blogs').innerHTML=`<div class="card" style="margin-top:14px"><h3 style="margin:0 0 4px">Blogs and forums (${extra.length} passages, kept apart)</h3><p class="small">Mostly brand and expert writing, not everyday users. We read them for how the problem is framed and do not mix them into the review counts.</p>`+extra.map(i=>`<div class="q"><b>${esc(i.source)}</b> · ${i.label.themes.map(t=>esc(nice(t))).join(', ')||'not relevant'}${i.label.quote?`<br>“${esc(i.label.quote)}”`:''}</div>`).join('')+'</div>';
+  const blogs=extra.filter(i=>!i.source.startsWith('reddit')),reddit=extra.filter(i=>i.source.startsWith('reddit'));
+  let bh='';
+  if(reddit.length){const rr=reddit.filter(i=>i.label.relevance_to_metric!=='none');const tc={};rr.forEach(i=>i.label.themes.forEach(t=>tc[t]=(tc[t]||0)+1));
+    const top=Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    bh+=`<div class="card" style="margin-top:14px"><h3 style="margin:0 0 4px">What Reddit adds (${reddit.length} posts and comments from 5 threads)</h3><p class="small">Copied by hand from public Reddit threads, with usernames removed. Not picked at random and not all from India, so we use them for colour on what people say to each other, not for counts.</p>
+    <div class="grid2"><div class="kv"><small>Posts and comments</small><b>${reddit.length}</b></div><div class="kv"><small>About settling</small><b>${rr.length}</b></div><div class="kv"><small>Top themes</small><b style="font-size:.85rem">${top.map(t=>esc(nice(t[0]))+' '+t[1]).join(' · ')||'–'}</b></div></div>`+
+    rr.filter(i=>i.label.quote).slice(0,6).map(i=>`<div class="q">“${esc(i.label.quote)}” <span class="small">${esc(i.source)}</span></div>`).join('')+'</div>'}
+  if(blogs.length)bh+=`<div class="card" style="margin-top:14px"><h3 style="margin:0 0 4px">Blogs and forums (${blogs.length} passages, kept apart)</h3><p class="small">Mostly brand and expert writing, not everyday users. We read them for how the problem is framed and do not mix them into the review counts.</p>`+blogs.map(i=>`<div class="q"><b>${esc(i.source)}</b> · ${i.label.themes.map(t=>esc(nice(t))).join(', ')||'not relevant'}${i.label.quote?`<br>“${esc(i.label.quote)}”`:''}</div>`).join('')+'</div>';
+  $('blogs').innerHTML=bh;
   // survey
   if(S){
     const dots=Array.from({length:S.n_usable},(_,k)=>`<i class="${k<S.fast_within_7_days?'on':''}"></i>`).join('');

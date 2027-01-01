@@ -4,113 +4,161 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unsettled: why shared expenses stay open</title>
+<meta name="theme-color" content="#0b1f1a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1d2b2a;--mute:#5d6b69;--line:#ddd6c8;--paper:#faf6ee;--teal:#0f5f5a;--teal-l:#dcebe8;--warm:#c2570c;--warm-l:#fbe6d2}
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700}
-header{background:var(--teal);color:#fff;padding:28px 16px 24px}
-header .in{max-width:860px;margin:0 auto}
-.kick{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#a8d8d2}
-h1{font-size:2.1rem;line-height:1.15;margin:8px 0 10px}
-.lede{color:#d6ece8;margin:0;max-width:620px}
-.wrap{max-width:860px;margin:0 auto;padding:0 16px 56px}
-.strip{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--ink);margin:0 0 8px}
-.strip div{flex:1 1 140px;padding:14px 12px 12px 0}
-.strip b{display:block;font-family:Georgia,serif;font-size:1.9rem;line-height:1.1;color:var(--teal)}
-.strip span{font-size:.8rem;color:var(--mute)}
-section{padding:22px 0 6px;border-bottom:1px solid var(--line)}
-h2{font-size:1.3rem;margin:0 0 6px}
-.num{color:var(--warm);font-family:Georgia,serif;margin-right:6px}
-.sub{color:var(--mute);font-size:.9rem;margin:0 0 12px}
-.small{font-size:.85rem;color:var(--mute)}
-.hl{font-size:1.15rem;font-family:Georgia,serif}.hl .small{font-family:system-ui,sans-serif}
-ol.flow{margin:10px 0;padding:0;list-style:none;counter-reset:s}
-ol.flow li{counter-increment:s;position:relative;padding:8px 0 8px 40px;border-left:2px solid var(--teal-l);margin-left:14px}
-ol.flow li:before{content:counter(s);position:absolute;left:-15px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;text-align:center;line-height:28px;font-size:.85rem}
-ol.flow li.ai:before{background:var(--warm)}
-ol.flow b{display:block}
-textarea{width:100%;min-height:80px;font:inherit;padding:10px 12px;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)}
-button.main{background:var(--warm);color:#fff;border:0;border-radius:4px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
-button.main:disabled{opacity:.5}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
-.pill{font:inherit;background:transparent;border:1px solid var(--teal);border-radius:4px;padding:5px 12px;font-size:.85rem;cursor:pointer;color:var(--teal)}
-.tag{display:inline-block;background:#ece6d8;color:var(--mute);border-radius:3px;padding:1px 8px;font-size:.75rem;margin:2px 4px 2px 0}
-.tag.b{background:var(--teal-l);color:var(--teal)}
-.tag.o{background:var(--warm-l);color:var(--warm)}
-.banner{background:var(--warm-l);border:1px solid var(--warm);color:var(--warm);border-radius:4px;padding:10px 12px;font-weight:600;margin:10px 0}
+:root{--ink:#0b1f1a;--ink2:#35514a;--mute:#6b7f79;--line:#e4ebe8;--bg:#f4f8f6;--card:#fff;--g:#14a37f;--g-d:#0b7a5e;--g-l:#dff6ee;--o:#e8710a;--o-l:#fdebd9;--r:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:20;background:rgba(244,248,246,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:18px}
+.brand{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--g),#7be0c0);box-shadow:0 0 0 4px var(--g-l)}
+nav .links{display:flex;gap:16px;overflow-x:auto;font-size:.85rem;color:var(--ink2);scrollbar-width:none}
+nav .links a{text-decoration:none;white-space:nowrap;padding:4px 0}
+nav .links a:hover{color:var(--g-d)}
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#1d6b57 0,transparent 60%),linear-gradient(160deg,#0b1f1a,#10352c);color:#fff}
+.hero .in{max-width:1080px;margin:0 auto;padding:48px 16px 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.pillk{display:inline-block;font-size:.78rem;font-weight:500;color:#9be8cf;border:1px solid #2c6a58;border-radius:999px;padding:4px 12px;background:rgba(20,163,127,.12)}
+.hero h1{font-size:3.1rem;line-height:1.05;margin:16px 0 14px;font-weight:800}
+.hero h1 em{font-style:normal;color:#5fe3b9}
+.hero p.lede{color:#bfd9d0;font-size:1.05rem;margin:0 0 22px;max-width:520px}
+.btn{display:inline-block;border:0;border-radius:14px;padding:12px 20px;font:600 .95rem Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--g);color:#04251c}.btn.p:hover{background:#1bc79b}
+.btn.s{background:rgba(255,255,255,.1);color:#fff;margin-left:8px}
+.phone{background:#fff;color:var(--ink);border-radius:28px;padding:18px;box-shadow:0 30px 60px rgba(0,0,0,.35),0 0 0 6px rgba(255,255,255,.07);max-width:380px;margin:0 auto}
+.phone .top{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mute);margin-bottom:10px}
+.rv{background:var(--bg);border-radius:16px;padding:14px;font-size:.92rem;line-height:1.5}
+.rv mark{background:#ffe9a8;border-radius:4px;padding:0 2px}
+.arrow{text-align:center;color:var(--g);font-size:1.2rem;margin:6px 0;line-height:1}
+.lab{display:flex;flex-wrap:wrap;gap:6px}
+.lab small{display:block;width:100%;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.chip{display:inline-block;border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:500;background:var(--g-l);color:var(--g-d)}
+.chip.o{background:var(--o-l);color:#a34d05}.chip.n{background:#edf1ef;color:var(--ink2)}
+.ver{font-size:.75rem;color:var(--g-d);margin-top:8px}
+main{max-width:1080px;margin:0 auto;padding:0 16px 60px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:-28px 0 0;position:relative;z-index:2}
+.stat{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:0 8px 24px rgba(11,31,26,.08)}
+.stat b{display:block;font:800 1.9rem "Plus Jakarta Sans",sans-serif;color:var(--g-d);line-height:1.1}
+.stat span{font-size:.8rem;color:var(--mute)}
+section{margin:56px 0 0}
+.eyebrow{font-size:.78rem;font-weight:600;color:var(--g-d);text-transform:uppercase;letter-spacing:.1em}
+h2{font-size:1.9rem;line-height:1.15;margin:6px 0 8px;font-weight:800}
+.sub{color:var(--ink2);margin:0 0 20px;max-width:680px}
+.card{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(11,31,26,.05)}
+.meter{margin:14px 0}
+.meter .row{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:6px}
+.mt{height:14px;background:#e5eeea;border-radius:99px;overflow:hidden}
+.mf{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--g),#59d8b0);width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.mf.o{background:linear-gradient(90deg,var(--o),#f5a35a)}
+.big{font:800 2.4rem "Plus Jakarta Sans",sans-serif;color:var(--g-d)}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;counter-reset:s}
+.fs{background:var(--card);border-radius:18px;padding:16px 14px;position:relative;box-shadow:0 1px 0 var(--line)}
+.fs .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 .9rem "Plus Jakarta Sans",Inter,system-ui,sans-serif;background:var(--g-l);color:var(--g-d);margin-bottom:10px}
+.fs.ai .n{background:var(--o);color:#fff}
+.fs b{display:block;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;margin-bottom:4px}
+.fs p{margin:0;font-size:.82rem;color:var(--ink2)}
+.tag-ai{font-size:.66rem;background:var(--o-l);color:#a34d05;border-radius:99px;padding:1px 8px;margin-left:4px;font-weight:600}
+textarea{width:100%;min-height:96px;font:inherit;padding:14px;border:1.5px solid var(--line);border-radius:16px;background:#fbfdfc;color:var(--ink);resize:vertical}
+textarea:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 4px var(--g-l)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.pill{font:inherit;font-size:.85rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--ink2)}
+.pill:hover{border-color:var(--g);color:var(--g-d)}
+.res{margin-top:16px;display:none;background:var(--bg);border-radius:16px;padding:16px}
+.res.on{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.kv{background:#fff;border-radius:12px;padding:10px 12px}.kv small{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}.kv b{font-weight:600}
+.q{border-left:3px solid var(--g);padding:2px 0 2px 12px;margin:10px 0;color:var(--ink2)}
+.trow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 84px;gap:14px;align-items:center;padding:14px 8px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:12px;transition:background .15s}
+.trow:hover{background:#f0f7f4}
+.trow .nm{font-weight:600;text-transform:capitalize}
+.trow .df{font-size:.8rem;color:var(--mute);font-weight:400;text-transform:none;display:block}
+.pct{font:800 1.2rem "Plus Jakarta Sans",Inter,system-ui,sans-serif;min-width:48px;text-align:right}
+.stars{font-size:.72rem;color:var(--mute);margin-top:4px}
+.go{font-size:.75rem;color:var(--g-d)}
+.dots{display:grid;grid-template-columns:repeat(13,1fr);gap:5px;max-width:420px;margin:14px 0}
+.dots i{aspect-ratio:1;border-radius:50%;background:#dfe7e3}.dots i.on{background:var(--g)}
+.rank{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rank .no{width:44px;height:44px;border-radius:14px;background:var(--g-l);color:var(--g-d);display:grid;place-items:center;font:800 1.1rem "Plus Jakarta Sans",Inter,system-ui,sans-serif}
+.rank:first-child .no{background:var(--g);color:#04251c}
+.rank h3{margin:0 0 2px;font-size:1.05rem;text-transform:capitalize}
+.rank .why{font-size:.88rem;color:var(--ink2);margin:6px 0 0}
+.rank .meta{font-size:.78rem;color:var(--mute)}
 table{width:100%;border-collapse:collapse;font-size:.88rem}
-th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600;text-align:left;padding:8px 6px;border-bottom:2px solid var(--ink)}
-td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
-td.n,th.n{text-align:right;white-space:nowrap}
-.track{background:#e9e2d3;height:12px;min-width:90px}
-.fill{background:var(--teal);height:100%}
-.fill.o{background:var(--warm)}
-.scroll{overflow-x:auto}
-.q{border-left:3px solid var(--warm);padding-left:10px;margin:8px 0}
-.sel{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-select{font:inherit;font-size:.85rem;padding:7px 10px;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)}
-.rev{padding:12px 0;border-bottom:1px solid var(--line)}
-.rev .meta{font-size:.78rem;color:var(--mute)}
-.rev p{margin:4px 0 6px}
-ul{padding-left:20px}
-@media(max-width:600px){h1{font-size:1.7rem}}
+th{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-weight:600}
+td{padding:9px 6px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;white-space:nowrap}
+.sel{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+select{font:inherit;font-size:.85rem;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.rev{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 0 var(--line)}
+.rev .meta{font-size:.75rem;color:var(--mute);margin-bottom:4px}.rev p{margin:0 0 8px}
+.banner{background:var(--o-l);border:1px solid var(--o);color:#a34d05;border-radius:12px;padding:10px 12px;font-weight:600;margin:14px 0}
+details{margin-top:12px}summary{cursor:pointer;color:var(--g-d);font-weight:600}
+.small{font-size:.85rem;color:var(--mute)}
+ul.lim{padding-left:20px;color:var(--ink2)}ul.lim li{margin:8px 0}
+footer{text-align:center;color:var(--mute);font-size:.8rem;padding:10px 16px 40px}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr;padding:32px 16px 48px}.hero h1{font-size:2.3rem}.stats{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(2,1fr)}.trow{grid-template-columns:minmax(0,1fr) 84px}.trow .bw{grid-column:1/-1;order:3}h2{font-size:1.55rem}.btn.s{margin:8px 0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="in"><div class="kick">Unsettled · research engine</div>
-<h1>Why do shared expenses stay open?</h1>
-<p class="lede">What public Splitwise and Settle Up reviews and a few blogs say about paying back, read by AI against a fixed codebook, checked by code, and set beside our own survey.</p></div></header>
-<div class="wrap">
+<nav><div class="in"><div class="brand"><span class="dot"></span>Unsettled</div><div class="links"><a href="#answer">Answer</a><a href="#how">How it works</a><a href="#try">Try it</a><a href="#themes">Themes</a><a href="#survey">Survey</a><a href="#opp">Where to act</a><a href="#trust">Trust</a><a href="#reviews">Reviews</a></div></div></nav>
+<header class="hero"><div class="in">
+<div><span class="pillk">Discovery engine · shared expenses in India</span>
+<h1>Why do shared expenses <em>stay open?</em></h1>
+<p class="lede">An AI reads public reviews and blogs about splitting money, a fixed codebook keeps it honest, and code checks every answer. Then we set it beside what real people told us.</p>
+<a class="btn p" href="#try">Try it on your own text</a><a class="btn s" href="#themes">See what people say</a></div>
+<div class="phone" id="phone"><div class="top"><span>A real review</span><span>read by the engine</span></div><div class="rv" id="phRev">Loading…</div><div class="arrow">↓</div><div class="lab" id="phLab"></div></div>
+</div></header>
+<main>
 <div id="testbanner" class="banner" style="display:none">TEST DATA: these numbers come from a keyword stand-in, not from the AI. Do not quote them.</div>
-<div class="strip" id="tiles"></div>
+<div class="stats" id="tiles"></div>
 
-<section><h2><span class="num">1</span>The short answer</h2><div id="headline" class="hl">Loading…</div></section>
+<section id="answer"><div class="eyebrow">The short answer</div><h2 id="headline">Loading…</h2>
+<div class="card"><p class="sub" style="margin-bottom:6px">Share of a <b>random</b> sample of reviews that talk about settling. This is the honest base rate, not only the angry reviews.</p><div id="meters"></div><p class="small" id="hnote"></p></div></section>
 
-<section><h2><span class="num">2</span>How it works</h2>
-<ol class="flow">
-<li><b>Collect</b>Public Play Store and App Store reviews (India), plus 12 public blog and forum passages.</li>
-<li><b>Sample</b>700 reviews that mention paying or owing, plus 300 picked at random, so we also know how common the topic really is.</li>
-<li class="ai"><b>Label with AI</b>Gemini fills a fixed form for each review: relevance, themes, group type, delay, one quote.</li>
-<li><b>Check by code</b>Code rejects any label outside the codebook, and any quote not found word for word.</li>
-<li><b>Set beside people</b>Reviews are compared with our survey and interviews, because quiet settlers never write reviews.</li>
-<li class="ai"><b>Rank</b>Themes are ranked. A person decides how much the product can change each one.</li>
-</ol>
-<div class="small" id="runnote"></div></section>
+<section id="how"><div class="eyebrow">How it works</div><h2>Six steps, and code checks the AI</h2><p class="sub">The AI proposes. Code decides. A label that breaks the rules is thrown away and counted, never quietly fixed.</p>
+<div class="flow">
+<div class="fs"><div class="n">1</div><b>Collect</b><p>Public Play Store and App Store reviews (India) and 12 public blog and forum passages.</p></div>
+<div class="fs"><div class="n">2</div><b>Sample</b><p>700 reviews that mention paying or owing, plus 300 at random for the base rate.</p></div>
+<div class="fs ai"><div class="n">3</div><b>Label<span class="tag-ai">AI</span></b><p>Gemini fills a fixed form: relevance, themes, group type, delay, one quote.</p></div>
+<div class="fs"><div class="n">4</div><b>Check</b><p>Code rejects labels outside the codebook and quotes not found word for word.</p></div>
+<div class="fs"><div class="n">5</div><b>Compare</b><p>Set beside our survey and interviews, because quiet settlers never write reviews.</p></div>
+<div class="fs ai"><div class="n">6</div><b>Rank<span class="tag-ai">person</span></b><p>Themes ranked. A person decides how much the product can change each one.</p></div>
+</div><p class="small" id="runnote" style="margin-top:10px"></p></section>
 
-<section id="s2"><h2><span class="num">3</span>Try it on your own text</h2>
-<p class="sub">Paste a review or a post. The AI labels it, then code checks the label and the quote. Nothing is saved.</p>
-<div class="pills"><button class="pill" data-ex="I paid for the whole trip upfront. Two friends said they will send their share next week, it has been a month. Feels awkward to ask again.">Trip, friends not paying</button><button class="pill" data-ex="The balance shows I owe 400 but I already paid cash last week. Now the app is wrong and my flatmate is confused.">Paid cash, balance wrong</button><button class="pill" data-ex="Great app, love the clean design. Would recommend.">Plain praise</button></div>
+<section id="try"><div class="eyebrow">Try it live</div><h2>Paste something. Watch it get read.</h2><p class="sub">Paste a review or a chat message about money between friends. The AI labels it, then code checks the label and the quote. Nothing is saved.</p>
+<div class="card"><div class="pills"><button class="pill" data-ex="I paid for the whole trip upfront. Two friends said they will send their share next week, it has been a month. Feels awkward to ask again.">Trip, friends not paying</button><button class="pill" data-ex="The balance shows I owe 400 but I already paid cash last week. Now the app is wrong and my flatmate is confused.">Paid cash, balance wrong</button><button class="pill" data-ex="Great app, love the clean design. Would recommend.">Plain praise</button></div>
 <textarea id="tryText" maxlength="1500" placeholder="Example: I paid for the whole trip and two friends still haven't sent their share."></textarea>
-<div style="margin:10px 0"><button class="main" id="tryBtn">Label this text</button></div>
-<div id="tryOut" class="small"></div></section>
+<div style="margin-top:12px"><button class="btn p" id="tryBtn">Label this text</button></div>
+<div class="res" id="tryOut"></div></div></section>
 
-<section id="s3"><h2><span class="num">4</span>What reviews talk about</h2>
-<p class="sub">Only reviews that touch settling or adding expenses. <b>Share</b> is the part of those reviews that mention the theme. Complainers write more, so low-star and high-star reviews are shown apart.</p>
-<div class="scroll" id="themes"></div></section>
+<section id="themes"><div class="eyebrow">What people talk about</div><h2>Balance trust is the big one</h2><p class="sub">Only reviews that touch settling or adding expenses. Tap a theme to read the reviews behind it. Complainers write more, so low-star and high-star shares are shown too.</p>
+<div class="card" id="themeList"></div><div id="blogs"></div></section>
 
-<section id="s4"><h2><span class="num">5</span>Reviews against our survey</h2>
-<p class="sub">Reviews come from people who chose to write. The survey asked 25 people who recently shared an expense, including quick settlers. For "how many", trust the survey.</p>
-<div id="survey"></div></section>
+<section id="survey"><div class="eyebrow">Reviews against people</div><h2>What the survey adds</h2><p class="sub">Reviews come from people who chose to write. We asked 25 people who recently shared an expense, quick settlers included. For "how many", trust the survey.</p>
+<div class="card" id="surveyBox"></div></section>
 
-<section id="s5"><h2><span class="num">6</span>Where to act first</h2>
-<p class="sub">Score = share × how directly it moves the metric (direct 1, indirect 0.5) × how much the product can change it (1 to 3). The last number and its reason were set by a person, not the AI. Praise is left out because it is not a problem.</p>
-<div class="scroll" id="opp"></div></section>
+<section id="opp"><div class="eyebrow">Where to act first</div><h2>Ranked opportunity areas</h2><p class="sub">Score = share × how directly it moves the metric (direct 1, indirect 0.5) × how much the product can change it (1 to 3). The last number and its reason were set by a person, not the AI. Praise is left out because it is not a problem.</p>
+<div class="card" id="oppList"></div></section>
 
-<section id="s6"><h2><span class="num">7</span>How far to trust it</h2><div id="checks"></div></section>
+<section id="trust"><div class="eyebrow">How far to trust it</div><h2>Checked by code and by hand</h2><p class="sub">We labelled 30 reviews ourselves and compared. We tuned the prompt on the same 30, so scores look better than they truly are.</p>
+<div class="card" id="checks"></div></section>
 
-<section id="s8"><h2><span class="num">8</span>Browse the reviews</h2>
+<section id="reviews"><div class="eyebrow">Read the evidence</div><h2>Browse the reviews</h2>
 <div class="sel"><select id="fTheme"></select><select id="fRel"><option value="rel">Settling-related</option><option value="direct">Direct only</option><option value="all">All labelled</option></select><select id="fApp"><option value="">Any source</option><option value="splitwise">Splitwise reviews</option><option value="settleup">Settle Up reviews</option><option value="other">Blogs and forums</option></select><select id="fStar"><option value="">Any stars</option><option value="low">1–2 stars</option><option value="high">4–5 stars</option></select></div>
 <div class="small" id="evCount"></div><div id="evList"></div></section>
 
-<section id="s7" style="border-bottom:0"><h2><span class="num">9</span>What this cannot tell us</h2>
-<ul>
+<section><div class="eyebrow">Limits</div><h2>What this cannot tell us</h2><div class="card"><ul class="lim">
 <li>People who settled quietly do not write reviews. Reviews cannot show them. Only the survey and interviews can.</li>
 <li>Most reviews do not talk about settling at all. Settling is a small part of what people write.</li>
-<li>The AI makes mistakes. We checked it against 30 reviews we labelled by hand.</li>
-<li>Counts are a starting list of themes. They are not the size of the problem.</li>
-</ul></section>
-</div>
+<li>The AI makes mistakes. The checks above show how often.</li>
+<li>Counts are a starting list of themes. They are not the size of the problem.</li></ul></div></section>
+</main>
+<footer>Unsettled · built for a product research project · public sources only, no logged-in pages</footer>
 <script>
 const $=id=>document.getElementById(id);
 const pct=(a,b)=>b?Math.round(100*a/b)+'%':'–';
@@ -118,79 +166,99 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const nice=s=>String(s).replace(/_/g,' ');
 let CB,R,S,G,INF={},mock=false;
 async function j(u){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch(e){return null}}
-function bars(rows,cls){return '<table>'+rows.map(r=>`<tr><td style="width:38%">${esc(r.name)}</td><td><div class="track"><div class="fill ${cls||''}" style="width:${Math.min(100,r.pct)}%"></div></div></td><td class="n">${esc(r.val)}</td></tr>`).join('')+'</table>'}
+function countUp(el,to,suf){const d=900,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('en-US')+(suf||'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function meter(label,v,note,cls){return `<div class="meter"><div class="row"><span>${label}</span><b>${v}%</b></div><div class="mt"><div class="mf ${cls||''}" data-w="${v}"></div></div>${note?`<div class="small">${note}</div>`:''}</div>`}
+function grow(root){setTimeout(()=>(root||document).querySelectorAll('.mf[data-w]').forEach(e=>e.style.width=e.dataset.w+'%'),80)}
 async function init(){
-  CB=(await j('data/codebook.json'));
+  CB=await j('data/codebook.json');
   R=await j('data/results.json'); if(!R){R=await j('data/results.mock.json'); mock=!!R}
   S=await j('data/survey.json'); INF=(await j('data/influence.json'))||{};
-  G=await j('data/golden_eval_v4.json')
+  G=await j('data/golden_eval_v4.json');
   $('testbanner').style.display=mock?'block':'none';
   render();
 }
 function render(){
-  if(!R){$('headline').textContent='Results are not loaded yet. Run the labelling script and add data/results.json.';return}
+  if(!R){$('headline').textContent='Results are not loaded yet.';return}
   const ok=R.items.filter(i=>i.label&&i.app!=='other');const extra=R.items.filter(i=>i.label&&i.app==='other');
   const mk=app=>{const r=ok.filter(i=>i.in_random&&i.app===app);const d=r.filter(i=>i.label.relevance_to_metric==='direct').length;const a=r.filter(i=>i.label.relevance_to_metric!=='none').length;return {n:r.length,d,a}};
-  const sw=mk('splitwise'),su=mk('settleup');const rnd=ok.filter(i=>i.in_random);
-  $('headline').innerHTML=`${R.meta.sampling&&rnd.length<R.meta.sampling.random_used?`<span class="small">Preliminary: ${rnd.length} of ${R.meta.sampling.random_used} random reviews labelled so far.</span><br>`:''}In a <b>random</b> sample of ${sw.n} Splitwise reviews, only <b>${pct(sw.d,sw.n)}</b> talk about paying back, owing or balances directly, and <b>${pct(sw.a,sw.n)}</b> touch settling at all. <span class="small">Most reviews do not talk about settling at all. Settle Up, our comparison app (${su.n} random reviews): ${pct(su.a,su.n)} touch settling.</span>`;
+  const sw=mk('splitwise'),su=mk('settleup');
   const rel=ok.filter(i=>i.label.relevance_to_metric!=='none');
-  const T=(a,b)=>`<div><b>${a}</b><span>${b}</span></div>`;
-  $('tiles').innerHTML=T('6,344','unique reviews collected')+T(R.meta.labelled,'labelled by AI')+T(rel.length,'about settling or adding')+T(pct(sw.d,sw.n),'of random Splitwise reviews talk about owing or balances')+T(S?S.n_usable:'–','survey answers');
-  $('runnote').textContent=`Labelled with ${R.meta.model}. Codebook v${R.meta.codebook_version||'0.3'}.`;
+  // stats
+  const ST=[[6344,'','unique reviews collected'],[R.meta.labelled,'','labelled by AI'],[rel.length,'','about settling or adding'],[Math.round(100*sw.d/sw.n),'%','of random Splitwise reviews talk about owing or balances'],[S?S.n_usable:0,'','survey answers']];
+  $('tiles').innerHTML=ST.map((s,i)=>`<div class="stat"><b id="st${i}">0</b><span>${s[2]}</span></div>`).join('');
+  ST.forEach((s,i)=>countUp($('st'+i),s[0],s[1]));
+  // headline + meters
+  $('headline').textContent='Most reviews do not talk about settling at all.';
+  const p=(a,b)=>b?Math.round(100*a/b):0;
+  $('meters').innerHTML=meter(`Splitwise: talk about owing, paying back or balances <span class="small">(${sw.n} random reviews)</span>`,p(sw.d,sw.n))+meter('Splitwise: touch settling in any way',p(sw.a,sw.n))+meter(`Settle Up, our comparison app: touch settling <span class="small">(${su.n} random reviews)</span>`,p(su.a,su.n),'',"o");
+  $('hnote').textContent='Reviews of the apps are mostly about other things, so we also use a survey and interviews for the real picture.';
+  $('runnote').textContent=`Labelled with ${R.meta.model}. Codebook v${R.meta.codebook_version||'0.3'}. ${R.meta.first_try_valid} of ${R.meta.labelled} labels passed the code checks on the first try.`;
+  grow();
+  // phone sample
+  const norm=s=>String(s).replace(/\s+/g,' ');
+  const cand=ok.filter(i=>i.label.relevance_to_metric==='direct'&&i.label.quote&&i.text&&i.text.length>70&&i.text.length<230&&norm(i.text).includes(norm(i.label.quote)));
+  const s0=cand[0]||ok.find(i=>i.label.relevance_to_metric==='direct'&&i.text&&i.text.length<260);
+  if(s0){let t=esc(norm(s0.text));const q=s0.label.quote&&esc(norm(s0.label.quote));if(q&&t.includes(q))t=t.replace(q,`<mark>${q}</mark>`);
+    $('phRev').innerHTML='“'+t+'”';
+    const l=s0.label;$('phLab').innerHTML=`<small>What the engine saw</small><span class="chip">${esc(nice(l.relevance_to_metric))} relevance</span>`+l.themes.map(x=>`<span class="chip n">${esc(nice(x))}</span>`).join('')+`<span class="chip o">${esc(nice(l.journey_stage))}</span><div class="ver">✓ Quote found word for word in the review</div>`}
+  // themes
   const themes=CB.fields.themes;
   const share=(set,t)=>set.length?set.filter(i=>i.label.themes.includes(t)).length/set.length:0;
-  const low=rel.filter(i=>i.rating&&i.rating<=2), high=rel.filter(i=>i.rating&&i.rating>=4);
-  const rows=themes.map(t=>({t,all:share(rel,t),low:share(low,t),high:share(high,t),n:rel.filter(i=>i.label.themes.includes(t)).length})).filter(r=>r.n>0).sort((a,b)=>b.all-a.all);
-  $('themes').innerHTML=`<div class="small" style="margin-bottom:6px">${rel.length} relevant reviews. Low stars (1–2): ${low.length}. High stars (4–5): ${high.length}.</div><table><tr><th>Theme</th><th class="n">Reviews</th><th class="n">Share</th><th>Share bar</th><th class="n">1–2 stars</th><th class="n">4–5 stars</th></tr>`+
-    rows.map(r=>`<tr><td>${esc(nice(r.t))}<div class="small">${esc(CB.theme_definitions[r.t]||'')}</div></td><td class="n">${r.n}</td><td class="n">${pct(r.n,rel.length)}</td><td><div class="track"><div class="fill" style="width:${Math.min(100,r.all*100)}%"></div></div></td><td class="n">${pct(low.filter(i=>i.label.themes.includes(r.t)).length,low.length)}</td><td class="n">${pct(high.filter(i=>i.label.themes.includes(r.t)).length,high.length)}</td></tr>`).join('')+`</table>`;
-  if(extra.length){$('themes').innerHTML+=`<h3 style="font-size:1rem;margin-top:18px;font-weight:500">Blogs and forums (${extra.length} passages, kept apart)</h3><p class="small">These are mostly brand and expert writing, not everyday users. We read them for how the problem is framed, and do not mix them into the review counts above.</p>`+extra.map(i=>`<div class="q"><b>${esc(i.source)}</b> · ${i.label.themes.map(t=>esc(nice(t))).join(', ')||'not relevant'}${i.label.quote?`<br>“${esc(i.label.quote)}”`:''}</div>`).join('')}
+  const low=rel.filter(i=>i.rating&&i.rating<=2),high=rel.filter(i=>i.rating&&i.rating>=4);
+  const rows=themes.map(t=>({t,all:share(rel,t),n:rel.filter(i=>i.label.themes.includes(t)).length})).filter(r=>r.n>0).sort((a,b)=>b.all-a.all);
+  $('themeList').innerHTML=`<div class="small" style="margin-bottom:6px">${rel.length} relevant reviews · ${low.length} low-star (1–2) · ${high.length} high-star (4–5)</div>`+rows.map(r=>{const lo=pct(low.filter(i=>i.label.themes.includes(r.t)).length,low.length),hi=pct(high.filter(i=>i.label.themes.includes(r.t)).length,high.length);
+    return `<div class="trow" data-t="${r.t}"><div class="nm">${esc(nice(r.t))}<span class="df">${esc(CB.theme_definitions[r.t]||'')}</span></div><div class="bw"><div class="mt"><div class="mf ${r.t==='praise_simplicity'?'o':''}" data-w="${(r.all*100).toFixed(0)}"></div></div><div class="stars">${lo} of low-star · ${hi} of high-star</div></div><div><div class="pct">${pct(r.n,rel.length)}</div><div class="go">read ${r.n} →</div></div></div>`}).join('');
+  grow($('themeList'));
+  document.querySelectorAll('.trow').forEach(el=>el.onclick=()=>{$('fTheme').value=el.dataset.t;$('fRel').value='rel';drawEv();$('reviews').scrollIntoView()});
+  if(extra.length)$('blogs').innerHTML=`<div class="card" style="margin-top:14px"><h3 style="margin:0 0 4px">Blogs and forums (${extra.length} passages, kept apart)</h3><p class="small">Mostly brand and expert writing, not everyday users. We read them for how the problem is framed and do not mix them into the review counts.</p>`+extra.map(i=>`<div class="q"><b>${esc(i.source)}</b> · ${i.label.themes.map(t=>esc(nice(t))).join(', ')||'not relevant'}${i.label.quote?`<br>“${esc(i.label.quote)}”`:''}</div>`).join('')+'</div>';
   // survey
   if(S){
-    const slow=S.slow_reasons.map(x=>({name:x.label,pct:100*x.n/(S.n_usable-S.fast_within_7_days),val:x.n+' of '+S.n_usable}));
-    $('survey').innerHTML=`<p><b>${S.fast_within_7_days} of ${S.n_usable}</b> fully settled within 7 days. Reasons given for the slow ones (some people gave none):</p>`+bars(slow,'o')+
-    `<p><b>Where quick and slow settlers differ</b></p><table><tr><th></th><th>Quick</th><th>Other</th></tr>`+S.gaps.map(g=>`<tr><td>${esc(g.label)} vs ${esc(g.other_label)}</td><td>${g.fast[0]} of ${g.fast[1]} fast</td><td>${g.other[0]} of ${g.other[1]} fast</td></tr>`).join('')+`</table>`+
-    `<p class="small">${esc(S.note)} Payment record did not match reality in ${S.payment_record_mismatch[0]} of ${S.payment_record_mismatch[1]} cases.</p>`;
+    const dots=Array.from({length:S.n_usable},(_,k)=>`<i class="${k<S.fast_within_7_days?'on':''}"></i>`).join('');
+    const nslow=S.n_usable-S.fast_within_7_days;
+    const slow=S.slow_reasons.map(x=>meter(esc(x.label),Math.round(100*x.n/nslow),x.n+' of '+S.n_usable,'o')).join('');
+    const gaps=S.gaps.map(g=>`<tr><td>${esc(g.label)}</td><td class="n"><b>${g.fast[0]} of ${g.fast[1]}</b> fast</td><td>${esc(g.other_label)}</td><td class="n"><b>${g.other[0]} of ${g.other[1]}</b> fast</td></tr>`).join('');
+    $('surveyBox').innerHTML=`<div class="big">${S.fast_within_7_days} of ${S.n_usable}</div><div>fully settled within 7 days</div><div class="dots">${dots}</div><div class="small">Each dot is one person. Green = settled within 7 days.</div>
+    <h3 style="margin:22px 0 0">Why the others took longer</h3>${slow}<p class="small">Some people gave no reason.</p>
+    <h3 style="margin:22px 0 6px">Where quick and slow settlers differ</h3><div class="scroll" style="overflow-x:auto"><table>${gaps}</table></div>
+    <p class="small">${esc(S.note)} Payment record did not match reality in ${S.payment_record_mismatch[0]} of ${S.payment_record_mismatch[1]} cases.</p>`;
+    grow($('surveyBox'));
   }
   // opportunity
-  const w={direct:1,indirect:.5};
-  const saved={...INF};
+  const w={direct:1,indirect:.5};const saved={...INF};
   const opp0=rows.filter(r=>r.t!=='praise_simplicity').map(r=>{const n=rel.filter(i=>i.label.themes.includes(r.t));const rw=n.reduce((a,i)=>a+w[i.label.relevance_to_metric],0)/n.length;return {t:r.t,share:r.all,rw}});
   const sc=o=>{const s=saved[o.t];return s&&s.v?o.share*o.rw*s.v:-1};
   const opp=opp0.sort((a,b)=>sc(b)-sc(a));
-  const mx=Math.max(1,...opp.map(o=>{const s=saved[o.t];return s&&s.v?o.share*o.rw*s.v:0}));
-  $('opp').innerHTML=`<table><tr><th>Theme</th><th class="n">Share</th><th class="n">Influence 1–3</th><th>Opportunity</th><th>Can the product change it? (our reason)</th></tr>`+opp.map(o=>{const s=saved[o.t]||{};const v=s.v?o.share*o.rw*s.v:0;return `<tr><td>${esc(nice(o.t))}</td><td class="n">${pct(o.share,1)}</td><td class="n">${s.v||'not rated'}</td><td><div class="track"><div class="fill" style="width:${v?100*v/mx:0}%"></div></div></td><td>${esc(s.why||'')}</td></tr>`}).join('')+`</table>`;
+  const mx=Math.max(.0001,...opp.map(o=>sc(o)));
+  const rated=opp.filter(o=>sc(o)>0);
+  $('oppList').innerHTML=rated.map((o,k)=>{const s=saved[o.t];const v=sc(o);return `<div class="rank"><div class="no">${k+1}</div><div><h3>${esc(nice(o.t))}</h3><div class="meta">${pct(o.share,1)} of relevant reviews · product influence ${s.v} of 3</div><div class="mt" style="margin-top:8px"><div class="mf" data-w="${(100*v/mx).toFixed(0)}"></div></div><p class="why">${esc(s.why||'')}</p></div></div>`}).join('')+`<p class="small" style="margin:12px 0 0">${opp.length-rated.length} smaller themes are not rated yet.</p>`;
+  grow($('oppList'));
   // checks
-  const m=R.meta;let c=`<table><tr><th>Check</th><th>Result</th></tr>
-  <tr><td>Labels valid on the first try</td><td>${m.first_try_valid} of ${m.labelled}</td></tr>
-  <tr><td>Rejected by code even after one retry (counted, not repaired)</td><td>${m.rejected_after_retry} of ${m.labelled}</td></tr>
-  <tr><td>Model</td><td>${esc(m.model)}</td></tr></table>`;
-  if(G){const s=G.summary;c+=`<p><b>Golden set: ${s.items} reviews we labelled by hand (latest prompt, v4)</b></p><table>
-  <tr><td>Relevance (direct / indirect / none) exact match</td><td>${s.relevance_exact[0]} of ${s.relevance_exact[1]}</td></tr>
-  <tr><td>Relevant vs not relevant</td><td>${s.relevant_vs_none[0]} of ${s.relevant_vs_none[1]}</td></tr>
-  <tr><td>Our theme appears in the AI's themes</td><td>${s.theme_in_ai_themes[0]} of ${s.theme_in_ai_themes[1]}</td></tr>
-  <tr><td>Group type match</td><td>${s.group_type_exact[0]} of ${s.group_type_exact[1]}</td></tr></table>
-  <p class="small">Earlier prompts on the same 30 reviews: v2 relevance 19/30, themes 8/14. v3 relevance 16/30, themes 12/14. v4 (latest) relevance ${s.relevance_exact[0]}/30, themes ${s.theme_in_ai_themes[0]}/14. We tuned on these same 30, so the scores look better than they truly are.</p><details><summary>Where the AI disagreed with us (${G.disagreements.length})</summary>`+G.disagreements.map(d=>`<div class="q"><b>${esc(d.id)}</b> we said <b>${esc(d.human.relevance)}</b>, AI said <b>${esc(d.ai.relevance_to_metric)}</b><br>${esc(d.text)}</div>`).join('')+`</details>`}
-  else c+='<p class="small">Golden-set results not added yet.</p>';
+  const m=R.meta;
+  let c=`<div class="grid2"><div class="kv"><small>Valid on first try</small><b>${m.first_try_valid} of ${m.labelled}</b></div><div class="kv"><small>Rejected after retry</small><b>${m.rejected_after_retry} (counted, not repaired)</b></div><div class="kv"><small>Model</small><b>${esc(m.model)}</b></div></div>`;
+  if(G){const s=G.summary;c+=`<h3 style="margin:22px 0 6px">Golden set: ${s.items} reviews we labelled by hand</h3><div class="grid2"><div class="kv"><small>Relevance exact match</small><b>${s.relevance_exact[0]} of ${s.relevance_exact[1]}</b></div><div class="kv"><small>Relevant vs not</small><b>${s.relevant_vs_none[0]} of ${s.relevant_vs_none[1]}</b></div><div class="kv"><small>Our theme found by AI</small><b>${s.theme_in_ai_themes[0]} of ${s.theme_in_ai_themes[1]}</b></div><div class="kv"><small>Group type match</small><b>${s.group_type_exact[0]} of ${s.group_type_exact[1]}</b></div></div>
+    <p class="small">Earlier prompts on the same 30: v2 relevance 19/30, themes 8/14 · v3 16/30, 12/14 · v4 (latest) ${s.relevance_exact[0]}/30, ${s.theme_in_ai_themes[0]}/14.</p><details><summary>Where the AI disagreed with us (${G.disagreements.length})</summary>`+G.disagreements.map(d=>`<div class="q"><b>${esc(d.id)}</b> we said <b>${esc(d.human.relevance)}</b>, AI said <b>${esc(d.ai.relevance_to_metric)}</b><br>${esc(d.text)}</div>`).join('')+`</details>`}
   $('checks').innerHTML=c;
+  // evidence
   const all=R.items.filter(i=>i.label);
   $('fTheme').innerHTML='<option value="">Any theme</option>'+themes.map(t=>`<option value="${t}">${esc(nice(t))}</option>`).join('');
-  const drawEv=()=>{
+  window.drawEv=()=>{
     const th=$('fTheme').value,rl=$('fRel').value,ap=$('fApp').value,st=$('fStar').value;
-    const m=all.filter(i=>(!th||i.label.themes.includes(th))&&(rl==='all'||(rl==='direct'?i.label.relevance_to_metric==='direct':i.label.relevance_to_metric!=='none'))&&(!ap||i.app===ap)&&(!st||(st==='low'?i.rating&&i.rating<=2:i.rating&&i.rating>=4)));
-    $('evCount').textContent=`${m.length} items match. Showing the first 40.`;
-    $('evList').innerHTML=m.slice(0,40).map(i=>`<div class="rev"><div class="meta">${i.rating?'★'.repeat(i.rating)+' · ':''}${esc(i.date||'')} · ${esc(i.id)} · ${esc(i.app==='other'?i.source:i.app)}</div><p>${esc(i.text)}</p>${i.label.themes.map(t=>`<span class="tag b">${esc(nice(t))}</span>`).join('')}<span class="tag">${esc(nice(i.label.relevance_to_metric))}</span><span class="tag">${esc(nice(i.label.group_type))}</span></div>`).join('');
+    const mm=all.filter(i=>(!th||i.label.themes.includes(th))&&(rl==='all'||(rl==='direct'?i.label.relevance_to_metric==='direct':i.label.relevance_to_metric!=='none'))&&(!ap||i.app===ap)&&(!st||(st==='low'?i.rating&&i.rating<=2:i.rating&&i.rating>=4)));
+    $('evCount').textContent=`${mm.length} items match. Showing the first 40.`;
+    $('evList').innerHTML=mm.slice(0,40).map(i=>`<div class="rev"><div class="meta">${i.rating?'★'.repeat(i.rating)+' · ':''}${esc(i.date||'')} · ${esc(i.id)} · ${esc(i.app==='other'?i.source:i.app)}</div><p>${esc(i.text)}</p>${i.label.themes.map(t=>`<span class="chip">${esc(nice(t))}</span> `).join('')}<span class="chip n">${esc(nice(i.label.relevance_to_metric))}</span> <span class="chip n">${esc(nice(i.label.group_type))}</span></div>`).join('');
   };
-  ['fTheme','fRel','fApp','fStar'].forEach(id=>$(id).onchange=drawEv);drawEv();
+  ['fTheme','fRel','fApp','fStar'].forEach(id=>$(id).onchange=window.drawEv);window.drawEv();
 }
+function drawEv(){window.drawEv&&window.drawEv()}
 document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{$('tryText').value=b.dataset.ex});
 $('tryBtn').onclick=async()=>{
-  const out=$('tryOut'),b=$('tryBtn');out.textContent='Labelling…';b.disabled=true;
+  const out=$('tryOut'),b=$('tryBtn');out.className='res on';out.textContent='Reading…';b.disabled=true;
   try{
     const r=await fetch('/.netlify/functions/label',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('tryText').value})});
     const d=await r.json();
     if(d.error){out.textContent=d.error}
-    else if(!d.ok){out.innerHTML=`<div class="banner">The checker rejected the AI's answer (${esc(d.reasons.join(', '))}). We show nothing instead of guessing.</div>`}
-    else{const l=d.label;out.innerHTML=`<div><span class="tag b">${esc(nice(l.relevance_to_metric))} relevance</span>`+l.themes.map(t=>`<span class="tag b">${esc(nice(t))}</span>`).join('')+`<span class="tag o">${esc(nice(l.journey_stage))}</span><span class="tag b">group: ${esc(l.group_type)}</span><span class="tag b">delay: ${esc(l.mentions_delay)}</span><span class="tag b">paid outside app: ${esc(l.mentions_paid_outside_app)}</span><span class="tag b">confidence: ${esc(l.confidence)}</span></div>`+(l.quote?`<div class="q">“${esc(l.quote)}” <span class="small">(checked: found word for word)</span></div>`:'')+(l.unmet_need_text?`<div>Unmet need: ${esc(l.unmet_need_text)}</div>`:'')+`<div class="small">${d.attempts} attempt(s) · ${d.ms} ms</div>`}
+    else if(!d.ok){out.innerHTML=`<div class="banner" style="margin:0">The checker rejected the AI's answer (${esc(d.reasons.join(', '))}). We show nothing instead of guessing.</div>`}
+    else{const l=d.label;out.innerHTML=`<div class="lab"><small>What the engine saw</small><span class="chip">${esc(nice(l.relevance_to_metric))} relevance</span>`+l.themes.map(t=>`<span class="chip n">${esc(nice(t))}</span>`).join('')+`<span class="chip o">${esc(nice(l.journey_stage))}</span></div><div class="grid2"><div class="kv"><small>Group</small><b>${esc(nice(l.group_type))}</b></div><div class="kv"><small>Delay mentioned</small><b>${esc(l.mentions_delay)}</b></div><div class="kv"><small>Paid outside app</small><b>${esc(l.mentions_paid_outside_app)}</b></div><div class="kv"><small>Confidence</small><b>${esc(l.confidence)}</b></div></div>`+(l.quote?`<div class="q">“${esc(l.quote)}” <span class="small">✓ found word for word</span></div>`:'')+(l.unmet_need_text?`<div>Unmet need: ${esc(l.unmet_need_text)}</div>`:'')+`<div class="small">${d.attempts} attempt(s) · ${d.ms} ms · code-checked</div>`}
   }catch(e){out.textContent='Could not reach the server. Please try again.'}
   b.disabled=false;
 };

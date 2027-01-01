@@ -42,7 +42,7 @@ input.why{width:100%;font:inherit;padding:4px}
 <div class="wrap">
 <div class="small" style="letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:600">Unsettled · discovery engine</div>
 <h1>Why do shared expenses stay open?</h1>
-<p class="sub">An AI-assisted reading of public Splitwise and Settle Up reviews (India), checked by code and by people. Goal: understand what holds back expenses fully settled within 7 days.</p>
+<p class="sub">An AI-assisted reading of public Splitwise reviews from Indian store pages, with Settle Up reviews as a comparison and a few public blogs. Checked by code and by people. Goal: understand what holds back expenses fully settled within 7 days.</p>
 <div id="testbanner" class="banner" style="display:none">TEST DATA: these numbers come from a keyword stand-in, not from the AI. Do not quote them.</div>
 
 <section id="s1"><h2>1. Headline</h2><div id="headline" class="big">Loading…</div></section>
@@ -70,7 +70,7 @@ input.why{width:100%;font:inherit;padding:4px}
 <section id="s7"><h2>7. What this cannot tell us</h2>
 <ul>
 <li>People who settled quietly do not write reviews. Reviews cannot show them. Only the survey and interviews can.</li>
-<li>Reviews are mostly about price and bugs. Settling is a small part of what people write.</li>
+<li>Most reviews do not talk about settling at all. Settling is a small part of what people write.</li>
 <li>The AI makes mistakes. We checked it against 30 reviews we labelled by hand. See section 6.</li>
 <li>Counts are a starting list of themes. They are not the size of the problem.</li>
 </ul></section>
@@ -80,13 +80,13 @@ const $=id=>document.getElementById(id);
 const pct=(a,b)=>b?Math.round(100*a/b)+'%':'–';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nice=s=>String(s).replace(/_/g,' ');
-let CB,R,S,G,mock=false;
+let CB,R,S,G,INF={},mock=false;
 async function j(u){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch(e){return null}}
 function bars(rows,cls){return rows.map(r=>`<div class="bar"><div class="name">${esc(r.name)}</div><div class="track"><div class="fill ${cls||''}" style="width:${Math.min(100,r.pct)}%"></div></div><div class="val">${esc(r.val)}</div></div>`).join('')}
 async function init(){
   CB=(await j('data/codebook.json'));
   R=await j('data/results.json'); if(!R){R=await j('data/results.mock.json'); mock=!!R}
-  S=await j('data/survey.json');
+  S=await j('data/survey.json'); INF=(await j('data/influence.json'))||{};
   G=await j('data/golden_eval_v4.json')
   $('testbanner').style.display=mock?'block':'none';
   render();
@@ -94,10 +94,9 @@ async function init(){
 function render(){
   if(!R){$('headline').textContent='Results are not loaded yet. Run the labelling script and add data/results.json.';return}
   const ok=R.items.filter(i=>i.label&&i.app!=='other');const extra=R.items.filter(i=>i.label&&i.app==='other');
-  const rnd=ok.filter(i=>i.in_random);
-  const relInRnd=rnd.filter(i=>i.label.relevance_to_metric!=='none');
-  const direct=rnd.filter(i=>i.label.relevance_to_metric==='direct');
-  $('headline').innerHTML=`${R.meta.sampling&&rnd.length<R.meta.sampling.random_used?`<span class="small">Preliminary: ${rnd.length} of ${R.meta.sampling.random_used} random reviews labelled so far.</span><br>`:''}In a <b>random</b> sample of ${rnd.length} reviews, only <b>${pct(direct.length,rnd.length)}</b> talk about paying back, owing or balances directly, and <b>${pct(relInRnd.length,rnd.length)}</b> touch settling at all. <span class="small">Most reviews are about price and bugs. We looked at ${ok.length} reviews in all.</span>`;
+  const mk=app=>{const r=ok.filter(i=>i.in_random&&i.app===app);const d=r.filter(i=>i.label.relevance_to_metric==='direct').length;const a=r.filter(i=>i.label.relevance_to_metric!=='none').length;return {n:r.length,d,a}};
+  const sw=mk('splitwise'),su=mk('settleup');const rnd=ok.filter(i=>i.in_random);
+  $('headline').innerHTML=`${R.meta.sampling&&rnd.length<R.meta.sampling.random_used?`<span class="small">Preliminary: ${rnd.length} of ${R.meta.sampling.random_used} random reviews labelled so far.</span><br>`:''}In a <b>random</b> sample of ${sw.n} Splitwise reviews, only <b>${pct(sw.d,sw.n)}</b> talk about paying back, owing or balances directly, and <b>${pct(sw.a,sw.n)}</b> touch settling at all. <span class="small">Most reviews do not talk about settling at all. Settle Up, our comparison app (${su.n} random reviews): ${pct(su.a,su.n)} touch settling. ${ok.length} reviews labelled in all.</span>`;
   const rel=ok.filter(i=>i.label.relevance_to_metric!=='none');
   const themes=CB.fields.themes;
   const share=(set,t)=>set.length?set.filter(i=>i.label.themes.includes(t)).length/set.length:0;
@@ -117,10 +116,13 @@ function render(){
   }
   // opportunity
   const w={direct:1,indirect:.5};
-  const saved=JSON.parse(localStorage.getItem('infl')||'{}');
-  const opp=rows.map(r=>{const n=rel.filter(i=>i.label.themes.includes(r.t));const rw=n.reduce((a,i)=>a+w[i.label.relevance_to_metric],0)/n.length;return {t:r.t,share:r.all,rw}});
+  let local={};try{local=JSON.parse(localStorage.getItem('infl')||'{}')}catch(e){}
+  const saved={...INF,...local};
+  const opp0=rows.filter(r=>r.t!=='praise_simplicity').map(r=>{const n=rel.filter(i=>i.label.themes.includes(r.t));const rw=n.reduce((a,i)=>a+w[i.label.relevance_to_metric],0)/n.length;return {t:r.t,share:r.all,rw}});
+  const sc=o=>{const s=saved[o.t];return s&&s.v?o.share*o.rw*s.v:-1};
+  const opp=opp0.sort((a,b)=>sc(b)-sc(a));
   function drawOpp(){
-    $('opp').innerHTML=`<table><tr><th>Theme</th><th>Share</th><th>Relevance</th><th>Influence 1–3</th><th>Reason (one line)</th><th>Score</th></tr>`+opp.map(o=>{const s=saved[o.t]||{};const sc=s.v?(o.share*o.rw*s.v*100).toFixed(1):'–';return `<tr><td>${esc(nice(o.t))}</td><td>${pct(o.share,1)}</td><td>${o.rw.toFixed(2)}</td><td><input class="inf" type="number" min="1" max="3" value="${s.v||''}" data-t="${o.t}"></td><td><input class="why" value="${esc(s.why||'')}" data-t="${o.t}" data-w="1"></td><td>${sc}</td></tr>`}).join('')+`</table><p class="small">Influence is typed in the browser and kept there. Copy the final numbers into the deck.</p>`;
+    $('opp').innerHTML=`<table><tr><th>Theme</th><th>Share</th><th>Relevance</th><th>Influence 1–3</th><th>Reason (one line)</th><th>Score</th></tr>`+opp.map(o=>{const s=saved[o.t]||{};const sc=s.v?(o.share*o.rw*s.v*100).toFixed(1):'–';return `<tr><td>${esc(nice(o.t))}</td><td>${pct(o.share,1)}</td><td>${o.rw.toFixed(2)}</td><td><input class="inf" type="number" min="1" max="3" value="${s.v||''}" data-t="${o.t}"></td><td><input class="why" value="${esc(s.why||'')}" data-t="${o.t}" data-w="1"></td><td>${sc}</td></tr>`}).join('')+`</table><p class="small">Influence scores and reasons were set by a person, not by the AI. Praise is left out because it is not a problem. Themes without a score have not been rated yet.</p>`;
     document.querySelectorAll('#opp input').forEach(el=>el.onchange=()=>{const t=el.dataset.t;saved[t]=saved[t]||{};if(el.dataset.w)saved[t].why=el.value;else saved[t].v=Math.max(1,Math.min(3,+el.value||0))||undefined;try{localStorage.setItem('infl',JSON.stringify(saved))}catch(e){}drawOpp()});
   }
   drawOpp();

@@ -1,0 +1,6 @@
+{
+  "balance_trust_or_doubt": {"v": 3, "why": "The app decides what balance people see, so it can also show what is still open."},
+  "settle_friction": {"v": 2, "why": "The tool can help with unrecorded or unclear payments, but it cannot change how payments work."},
+  "settle_method_in_app": {"v": 1, "why": "The brief says we cannot change how payments work, so we cannot act on it."},
+  "settle_method_outside_app": {"v": 3, "why": "The tool looks at what seems already paid outside the app, such as UPI or cash."}
+}
